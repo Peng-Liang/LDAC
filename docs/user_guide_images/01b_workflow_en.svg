@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1020" viewBox="0 0 820 1020" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, DejaVu Sans, sans-serif">
+<rect width="820" height="1020" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#595959"/></marker></defs>
+<rect x="130.000000" y="28.000000" width="560.000000" height="64.000000" rx="7" fill="#1f4e79" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="410.000000" y="56.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#ffffff">Open the BINX file - the SAR / BINX analysis page</text>
+<text x="410.000000" y="73.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#ffffff">set the signal, the windows, the decay fit, the growth model, the test ratios</text>
+<rect x="130.000000" y="112.000000" width="560.000000" height="47.000000" rx="7" fill="#f7f9fb" stroke="#2e75b6" stroke-width="1.6"/>
+<text x="410.000000" y="140.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Analyze all aliquots (Analyze all grains for a single-grain file)</text>
+<polygon points="410.000000,179.000000 690.000000,219.000000 410.000000,259.000000 130.000000,219.000000" fill="#fff8e1" stroke="#f5b400" stroke-width="1.6"/>
+<text x="410.000000" y="215.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Accept / Reject</text>
+<text x="410.000000" y="232.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">aliquot by aliquot</text>
+<rect x="130.000000" y="279.000000" width="560.000000" height="64.000000" rx="7" fill="#f7f9fb" stroke="#2e75b6" stroke-width="1.6"/>
+<text x="410.000000" y="307.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Transfer data - Summary</text>
+<text x="410.000000" y="324.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">dose, error, checks and marks go into the aliquot table</text>
+<rect x="130.000000" y="363.000000" width="560.000000" height="64.000000" rx="7" fill="#f7f9fb" stroke="#2e75b6" stroke-width="1.6"/>
+<text x="410.000000" y="391.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Fill in the sample and the dose rate</text>
+<text x="410.000000" y="408.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">Lab ID, coordinates, depth, grain size, U/Th/K/Rb, water content (Auto fill helps)</text>
+<rect x="130.000000" y="447.000000" width="560.000000" height="47.000000" rx="7" fill="#f7f9fb" stroke="#2e75b6" stroke-width="1.6"/>
+<text x="410.000000" y="475.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Save the project .ldac (Ctrl+S)</text>
+<polygon points="410.000000,514.000000 690.000000,554.000000 410.000000,594.000000 130.000000,554.000000" fill="#fff8e1" stroke="#f5b400" stroke-width="1.6"/>
+<text x="410.000000" y="550.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Info check</text>
+<text x="410.000000" y="567.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">does it agree?</text>
+<rect x="130.000000" y="614.000000" width="560.000000" height="64.000000" rx="7" fill="#f7f9fb" stroke="#2e75b6" stroke-width="1.6"/>
+<text x="410.000000" y="642.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">De Calculation page</text>
+<text x="410.000000" y="659.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">choose the statistics and the age models - Calculate statistics</text>
+<rect x="130.000000" y="698.000000" width="560.000000" height="64.000000" rx="7" fill="#f7f9fb" stroke="#2e75b6" stroke-width="1.6"/>
+<text x="410.000000" y="726.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Back to Summary - Find age</text>
+<text x="410.000000" y="743.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">the dose rate and the age of the preferred model</text>
+<polygon points="410.000000,782.000000 690.000000,822.000000 410.000000,862.000000 130.000000,822.000000" fill="#fff8e1" stroke="#f5b400" stroke-width="1.6"/>
+<text x="410.000000" y="818.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Check the result</text>
+<text x="410.000000" y="835.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">is it right?</text>
+<rect x="130.000000" y="882.000000" width="560.000000" height="64.000000" rx="7" fill="#eaf5ea" stroke="#4a9d4a" stroke-width="1.6"/>
+<text x="410.000000" y="910.500000" text-anchor="middle" font-size="15.5" font-weight="600" fill="#222222">Export Report</text>
+<text x="410.000000" y="927.500000" text-anchor="middle" font-size="13.0" font-weight="400" fill="#222222">the PDF report</text>
+<line x1="410.000000" y1="93.000000" x2="410.000000" y2="109.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="160.000000" x2="410.000000" y2="176.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="260.000000" x2="410.000000" y2="276.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="420.000000" y="274.000000" font-size="12.5" fill="#595959">accepted</text>
+<line x1="410.000000" y1="344.000000" x2="410.000000" y2="360.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="428.000000" x2="410.000000" y2="444.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="495.000000" x2="410.000000" y2="511.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="595.000000" x2="410.000000" y2="611.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="420.000000" y="609.000000" font-size="12.5" fill="#595959">no, complete</text>
+<line x1="410.000000" y1="679.000000" x2="410.000000" y2="695.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="763.000000" x2="410.000000" y2="779.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="410.000000" y1="863.000000" x2="410.000000" y2="879.000000" stroke="#595959" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="420.000000" y="877.000000" font-size="12.5" fill="#595959">yes</text>
+<polyline points="130.000000,219.000000 54.000000,219.000000 54.000000,135.500000 126.000000,135.500000" fill="none" stroke="#595959" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="45.000000" y="177.250000" font-size="12" fill="#595959" transform="rotate(-90 45.000000 177.250000)">reject</text>
+<polyline points="130.000000,554.000000 54.000000,554.000000 54.000000,395.000000 126.000000,395.000000" fill="none" stroke="#595959" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="45.000000" y="474.500000" font-size="12" fill="#595959" transform="rotate(-90 45.000000 474.500000)">no: Update or correct</text>
+<polyline points="130.000000,822.000000 54.000000,822.000000 54.000000,646.000000 126.000000,646.000000" fill="none" stroke="#595959" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="45.000000" y="734.000000" font-size="12" fill="#595959" transform="rotate(-90 45.000000 734.000000)">no: other model</text>
+<text x="410.000000" y="988.000000" text-anchor="middle" font-size="11.5" fill="#595959">Side pages, which are not written into the project: PH-DR visualization (preheat plateau / dose recovery) ·</text>
+<text x="410.000000" y="1003.000000" text-anchor="middle" font-size="11.5" fill="#595959">FR and Component fitting (fast ratio and components) · Batch Dose Rate</text>
+</svg>

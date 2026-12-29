@@ -1,0 +1,370 @@
+[
+ {
+  "file": "01_window_summary.png",
+  "size": 326336,
+  "width": 1500,
+  "height": 980,
+  "en": "The window of LDAC with the demo project loaded and analyzed",
+  "zh": "载入并计算完演示工程的 LDAC 窗口"
+ },
+ {
+  "file": "01_workflow.png",
+  "size": 66314,
+  "width": 1140,
+  "height": 382,
+  "en": "The workflow of one sample in six steps, each box naming the page it stands on",
+  "zh": "一个样品的六步流程，每一格注明所在页面"
+ },
+ {
+  "file": "02_panel_sample.png",
+  "size": 159266,
+  "width": 402,
+  "height": 648,
+  "en": "Sample information: the identity of the sample, its coordinates, elevation and depth, the age estimate and the little map of the place",
+  "zh": "样品信息：样品编号、位置、沉积物类型与送样人，以及经纬度、高程、埋深、年龄估计和位置导览图"
+ },
+ {
+  "file": "02b_map_location.png",
+  "size": 234454,
+  "width": 527,
+  "height": 297,
+  "en": "The location map: the coordinates of the sample on ESRI's imagery",
+  "zh": "位置导览图：把输入的经纬度标在 ESRI 影像上"
+ },
+ {
+  "file": "02c_cosmic_dose_rate.png",
+  "size": 142487,
+  "width": 1018,
+  "height": 924,
+  "en": "Cosmic dose rate calculations: the standard curve, the field-strength correction, the altitude factor and F, J, H",
+  "zh": "宇宙射线剂量率计算：标准曲线、场强校正、高度因子与 F、J、H"
+ },
+ {
+  "file": "03_panel_dose_rate.png",
+  "size": 36701,
+  "width": 386,
+  "height": 573,
+  "en": "Dose rate information: the grain size, the radionuclides with the unit of each, the water content, the external Rb and the layer model",
+  "zh": "剂量率信息：粒径、各核素及其单位、含水量、外部 Rb 与层模型"
+ },
+ {
+  "file": "03b_panel_dose_params.png",
+  "size": 39401,
+  "width": 383,
+  "height": 582,
+  "en": "Dose rate parameters: the conversion factors with the table behind them, the α and β grain attenuation and the β etch attenuation, the etch depth, the bulk density and the α efficiency",
+  "zh": "剂量率参数：换算因子及其因子表、α 与 β 的颗粒衰减表、β 的刻蚀衰减表、刻蚀深度、干密度与 α 效率"
+ },
+ {
+  "file": "03f_conversion_table.png",
+  "size": 301817,
+  "width": 1792,
+  "height": 840,
+  "en": "Conversion factors: the nine factors of the four sets with the one in use marked in amber, and the uranium ones split at the escape of radon",
+  "zh": "转换系数：四套系数的九个因子（在用的一套用琥珀色标出），铀的系数在氡逸出处分成两段"
+ },
+ {
+  "file": "03g_alpha_grain_attenuation.png",
+  "size": 110911,
+  "width": 660,
+  "height": 682,
+  "en": "Alpha grain-size attenuation of the set, with the band of the sample",
+  "zh": "α 粒度衰减曲线，标出本样品的粒度区间"
+ },
+ {
+  "file": "03h_beta_grain_attenuation.png",
+  "size": 116909,
+  "width": 660,
+  "height": 682,
+  "en": "Beta grain-size attenuation of the set, with the band of the sample",
+  "zh": "β 粒度衰减曲线，标出本样品的粒度区间"
+ },
+ {
+  "file": "03i_beta_etch_attenuation.png",
+  "size": 91036,
+  "width": 660,
+  "height": 594,
+  "en": "Beta attenuation against the etch depth, marked at the depth of the sample",
+  "zh": "β 系数随蚀刻深度的曲线，标出本样品的蚀刻深度"
+ },
+ {
+  "file": "03j_etch_table.png",
+  "size": 152720,
+  "width": 913,
+  "height": 760,
+  "en": "The HF etching experiments behind the etch depth: the um removed after 10, 20, 40 and 60 minutes, the column and row of the sample washed in amber, and the alpha dose the etch takes away",
+  "zh": "蚀刻深度背后的 HF 蚀刻实验：10、20、40、60 分钟各去掉的 µm，本样品所在的一列一行用琥珀色标出，上方是蚀刻带走的 α 剂量率随深度的变化"
+ },
+ {
+  "file": "03k_layermodel.png",
+  "size": 99181,
+  "width": 904,
+  "height": 684,
+  "en": "Layered burial model: the three layers, the sampling layer, d and t, with the curve and the burial column",
+  "zh": "分层埋藏模型：三层含量、取样层、d 与 t，以及曲线与埋藏柱状图"
+ },
+ {
+  "file": "03l_a_value_table.png",
+  "size": 164494,
+  "width": 867,
+  "height": 551,
+  "en": "The published a-values per mineral and grain size, each with its paper",
+  "zh": "已发表的 a 值表：按矿物与粒度分列，每一个都注出来源"
+ },
+ {
+  "file": "04_panel_sequence.png",
+  "size": 99085,
+  "width": 551,
+  "height": 707,
+  "en": "Sequence and ED information: the reader, the irradiation date and the protocol",
+  "zh": "测量序列与等效剂量信息：测量仪器、辐照日期与测量流程"
+ },
+ {
+  "file": "05_panel_calc.png",
+  "size": 64577,
+  "width": 560,
+  "height": 343,
+  "en": "Dose rate and burial age calculation: the numbers of the sample",
+  "zh": "剂量率与埋藏年龄计算结果"
+ },
+ {
+  "file": "06_table_aliquots.png",
+  "size": 122033,
+  "width": 1187,
+  "height": 416,
+  "en": "Equivalent-dose data of the aliquots",
+  "zh": "各测片的等效剂量数据表"
+ },
+ {
+  "file": "07_window_de.png",
+  "size": 310663,
+  "width": 1566,
+  "height": 980,
+  "en": "The De Calculation page: the data, the statistics and the figures (the central age model)",
+  "zh": "De Calculation 页：数据、统计量与图形（中央年龄模型 CAM）"
+ },
+ {
+  "file": "10_panel_age_models.png",
+  "size": 20891,
+  "width": 449,
+  "height": 309,
+  "en": "The statistical age models the article of LDAC describes",
+  "zh": "LDAC 论文中给出的统计年龄模型结果"
+ },
+ {
+  "file": "11_window_age_models.png",
+  "size": 133172,
+  "width": 1566,
+  "height": 980,
+  "en": "The Age Models page: MAM / MAX by Monte-Carlo slice sampling",
+  "zh": "Age Models 页：用蒙特卡洛切片抽样拟合 MAM / MAX"
+ },
+ {
+  "file": "12_window_fading.png",
+  "size": 189303,
+  "width": 1566,
+  "height": 980,
+  "en": "The Fading page: the g-value of a feldspar sample",
+  "zh": "Fading 页：长石样品的 g 值"
+ },
+ {
+  "file": "13_report_page1.png",
+  "size": 371518,
+  "width": 1075,
+  "height": 1521,
+  "en": "The first page of the PDF report",
+  "zh": "PDF 报告首页"
+ },
+ {
+  "file": "14_dialog_preferences.png",
+  "size": 59709,
+  "width": 526,
+  "height": 400,
+  "en": "Preferences: the analyst, the workspace and the threads",
+  "zh": "偏好设置：分析人、工作目录与并行进程数"
+ },
+ {
+  "file": "15_dialog_criteria.png",
+  "size": 84304,
+  "width": 620,
+  "height": 400,
+  "en": "Accept criteria: the checks a disc has to pass",
+  "zh": "接受准则：测片必须通过的检验"
+ },
+ {
+  "file": "16_window_sar_analysis.png",
+  "size": 324216,
+  "width": 1566,
+  "height": 980,
+  "en": "SAR / BINX analysis: the growth-curve fit and the data tabs",
+  "zh": "SAR / BINX 分析：生长曲线拟合与数据视图"
+ },
+ {
+  "file": "17_window_sar_raw_decay.png",
+  "size": 325062,
+  "width": 1566,
+  "height": 980,
+  "en": "Raw records selected for inspection in the decay-curve figure",
+  "zh": "选择原始记录并在衰减曲线图中检查"
+ },
+ {
+  "file": "18_window_sar_abanico.png",
+  "size": 343552,
+  "width": 1566,
+  "height": 980,
+  "en": "Abanico plot and Sample data after analyzing all discs",
+  "zh": "整文件分析后的 Abanico 图与 Sample data"
+ },
+ {
+  "file": "19_window_sar_comparison.png",
+  "size": 331285,
+  "width": 1566,
+  "height": 980,
+  "en": "Per-disc signal comparison and CAM De comparison",
+  "zh": "逐片信号比较与各条件 CAM 等效剂量对比"
+ },
+ {
+  "file": "20_window_sar_ir_osl.png",
+  "size": 310349,
+  "width": 1566,
+  "height": 980,
+  "en": "IRSL and OSL decay curves for a paired measurement step",
+  "zh": "同一步骤中 IRSL 与 OSL 衰减曲线对比"
+ },
+ {
+  "file": "25_dialog_merge_binx.png",
+  "size": 59721,
+  "width": 700,
+  "height": 400,
+  "en": "Merge BINX: the files of one interrupted run, in the order they are joined",
+  "zh": "合并 BINX：同一次被中断的测量文件，按拼接顺序排列"
+ },
+ {
+  "file": "26_window_sar_merge.png",
+  "size": 341942,
+  "width": 1566,
+  "height": 980,
+  "en": "A merged measurement: the *Source* column of Raw data names the file every record came from, each in its own color",
+  "zh": "合并后的测量：Raw data 的 Source 列用不同颜色标出每条记录来自哪个文件"
+ },
+ {
+  "file": "27_window_fast_ratio.png",
+  "size": 324365,
+  "width": 1566,
+  "height": 980,
+  "en": "The FR and Component fitting page: the file row and the filters, the parameters in the left-hand column, the three figures, and the record table with the two readings of the fast ratio",
+  "zh": "FR and Component fitting 页：文件行与筛选、左栏参数、三张图，以及写出两种 fast ratio 的记录表"
+ },
+ {
+  "file": "28_panel_fr_decomposition.png",
+  "size": 64350,
+  "width": 510,
+  "height": 453,
+  "en": "The CW-OSL decomposition box: the parameters of the fit - the most components it may be made of (on *auto* by default, where the curve and the F test say how many), the F value one more component has to clear before it is kept, and the share of the signal the fast one is followed down to - the two presses, and the n, the lambda, the lifetime and the area of every component of the curve, with the cross section of it and the window that cross section falls in in brackets beside the name of the component",
+  "zh": "CW-OSL decomposition 栏：拟合的参数 —— 最多几个组分（默认 auto，由曲线与 F 检验决定）、多保留一个组分要越过的 F 阈值、以及追寻快组分信号份额的百分数 —— 两个按钮，以及曲线上每个组分的 n、λ、特征时间、积分面积与电离截面，以及写在组分名后面括号里的截面窗口名"
+ },
+ {
+  "file": "29_table_fr_records.png",
+  "size": 71964,
+  "width": 1114,
+  "height": 231,
+  "en": "The record table: the two readings of the fast ratio with their errors, the share of the first window the fit reads, and the two columns of %BOSL_F, which are arithmetic and need no fit",
+  "zh": "记录表：两种 fast ratio 读数及其误差、拟合读出的第一个窗口占比，以及不需要拟合的 %BOSL_F 两列"
+ },
+ {
+  "file": "30_window_sar_multi_drc.png",
+  "size": 235729,
+  "width": 1418,
+  "height": 930,
+  "en": "Multi-signal DRC of 110, 140 and 170 C: the decay curves banded by condition and the growth curve of every condition",
+  "zh": "110、140、170 °C 的多信号 DRC：衰减曲线按条件分段，各条件的生长曲线"
+ },
+ {
+  "file": "30b_De_comparison.png",
+  "size": 200360,
+  "width": 1419,
+  "height": 929,
+  "en": "De comparison: the CAM of every measurement condition",
+  "zh": "De 对比：每个测量条件的 CAM"
+ },
+ {
+  "file": "30c_IRSL-OSL.png",
+  "size": 214516,
+  "width": 1421,
+  "height": 930,
+  "en": "The infrared and the blue stimulation of one step, one against the other",
+  "zh": "同一步骤的红外与蓝光刺激相对而画"
+ },
+ {
+  "file": "32_SingleGrainSourceCalibration.png",
+  "size": 124433,
+  "width": 1000,
+  "height": 749,
+  "en": "The source calibration of a single-grain disc, hole by hole",
+  "zh": "单颗粒片的逐孔源强标定"
+ },
+ {
+  "file": "33_InfoCheck.png",
+  "size": 113295,
+  "width": 947,
+  "height": 652,
+  "en": "Info check: the sample number, grain size, protocol and reader compared with what the files say, and the steps of the sequence, each with its own Update",
+  "zh": "Info check：样品号、粒度、测量协议与仪器名称逐项与文件对照，下面是序列各步骤，每行可单独 Update"
+ },
+ {
+  "file": "33_SingleGrainAnalysis.png",
+  "size": 235659,
+  "width": 1418,
+  "height": 930,
+  "en": "One grain of a single-grain disc, and the grains of the disc in Sample data",
+  "zh": "单颗粒片上的一个颗粒，以及 Sample data 表里的各颗粒"
+ },
+ {
+  "file": "43a_ai_settings_en.png",
+  "size": 57355,
+  "width": 620,
+  "height": 512,
+  "en": "<i>AI settings…</i>: the Provider drop-down, the service, the key and the two options",
+  "zh": "<i>AI settings…</i>：Provider 服务下拉框、密钥与两个可选项"
+ },
+ {
+  "file": "43a_ai_settings_zh.png",
+  "size": 58096,
+  "width": 620,
+  "height": 512,
+  "en": "<i>AI settings…</i>: the Provider drop-down, the service, the key and the two options",
+  "zh": "<i>AI settings…</i>：Provider 服务下拉框、密钥与两个可选项"
+ },
+ {
+  "file": "43b_ai_chat_sample_en.png",
+  "size": 40384,
+  "width": 451,
+  "height": 379,
+  "en": "Asking about the open sample: the answer quotes the numbers the program calculated",
+  "zh": "问当前样品：答案引用程序算出的数值"
+ },
+ {
+  "file": "43b_ai_chat_sample_zh.png",
+  "size": 43953,
+  "width": 451,
+  "height": 414,
+  "en": "Asking about the open sample: the answer quotes the numbers the program calculated",
+  "zh": "问当前样品：答案引用程序算出的数值"
+ },
+ {
+  "file": "43c_ai_chat_manual_en.png",
+  "size": 97458,
+  "width": 451,
+  "height": 916,
+  "en": "Asking about the program: the assistant searches this guide",
+  "zh": "问软件用法：助手检索本手册作答"
+ },
+ {
+  "file": "43c_ai_chat_manual_zh.png",
+  "size": 103873,
+  "width": 451,
+  "height": 804,
+  "en": "Asking about the program: the assistant searches this guide",
+  "zh": "问软件用法：助手检索本手册作答"
+ }
+]

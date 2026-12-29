@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LDAC (v2.0.1) User Guide — Luminescence Dose and Age Calculator</title>
+<style>
+  :root { --navy:#1f4e79; --blue:#2e75b6; --gray:#595959; --bg:#f7f9fb;
+          --line:#dce6f1; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+         margin:0; padding:0; color:#222; line-height:1.6; }
+  header { background: var(--navy); color:#fff; padding: 20px 32px; }
+  header h1 { margin:0 0 4px; font-size: 25px; }
+  header p  { margin:0; opacity:.9; font-size: 14px; }
+  header p.slogan { margin:6px 0 0; font-size:13.5px; font-style:italic;
+                    opacity:.85; }
+  header a.lang { position:absolute; top:22px; right:32px; color:#fff;
+                  background:rgba(255,255,255,.14); border:1px solid
+                  rgba(255,255,255,.45); border-radius:16px; padding:3px 14px;
+                  font-size:13px; text-decoration:none; }
+  header a.lang:hover { background:rgba(255,255,255,.28); }
+  header p.stamp { position:absolute; top:58px; right:32px; margin:0;
+                   text-align:right; font-size:11.5px; line-height:1.5;
+                   opacity:.72; }
+  main { max-width:1080px; margin:0 auto; padding: 22px 32px 60px; }
+  .hero { background:#fff; border:1px solid var(--line); border-radius:8px;
+          padding:14px 24px; margin:0 0 18px; }
+  .hero img { width:560px; max-width:100%; display:block; }
+  h2 { color:var(--navy); border-bottom:2px solid var(--line);
+       padding-bottom:4px; margin-top:34px; font-size:20px; }
+  h3 { color:var(--blue); margin-top:22px; font-size:16px; }
+  code { background:#eef3f8; padding:1px 5px; border-radius:3px;
+         font-family:"Cascadia Mono", Consolas, monospace; font-size:12.5px;
+         color:#123; }
+  pre { background:#0b3d66; color:#e8f0fe; padding:12px 14px; border-radius:6px;
+        overflow-x:auto; font-size:12.5px; line-height:1.5; }
+  pre code { background:none !important; color:inherit; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 16px;
+          font-size:13.5px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:7px 9px;
+       font-weight:600; }
+  td { border-bottom:1px solid var(--line); padding:6px 9px;
+       vertical-align:top; }
+  tr:nth-child(even) td { background:var(--bg); }
+  figure { margin:18px 0 22px; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:6px;
+               background:#fff; }
+  figure img.narrow { width:auto; max-width:100%; }
+  figcaption { color:var(--gray); font-size:13px; margin-top:7px; }
+  .note { background:#fff8e1; border-left:4px solid #f5b400; padding:10px 14px;
+          margin:14px 0; border-radius:0 4px 4px 0; font-size:13.5px; }
+  .ok { background:#eaf5ea; border-left:4px solid #4a9d4a; padding:10px 14px;
+        margin:14px 0; border-radius:0 4px 4px 0; font-size:13.5px; }
+  .figs { display:flex; gap:14px; flex-wrap:wrap; }
+  .figs figure { flex:1 1 300px; margin:0; }
+  nav.toc { background:var(--bg); border:1px solid var(--line);
+            border-radius:6px; padding:14px 22px; margin:18px 0;
+            column-count:2; }
+  nav.toc a { color:var(--navy); text-decoration:none; display:block;
+              padding:2px 0; font-size:13.5px; }
+  nav.toc a:hover { text-decoration:underline; }
+  .kbd { border:1px solid #bbb; border-bottom-width:2px; border-radius:4px;
+         padding:0 5px; background:#f4f4f4; font-size:12px; }
+  img.mark { width:18px; height:18px; vertical-align:-4px;
+             margin:0 2px; border:0; background:none; }
+  footer { border-top:1px solid var(--line); margin-top:40px; padding-top:14px;
+           color:var(--gray); font-size:12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LDAC — Luminescence Dose and Age Calculator</h1>
+  <p>LDAC v2.0.1 &nbsp;·&nbsp; User Guide (English)</p>
+  <p class="slogan">Sharp tools make good work — <i>The Analects of Confucius</i></p>
+  <a class="lang" href="user_guide.html">中文 &rarr;</a>
+  <p class="stamp">Guide updated 2026-12-25<br>
+     LDAC v2.0.1 built 2026-12-24</p>
+</header>
+
+<main>
+
+<div class="hero">
+  <img src="user_guide_images/ldac_logo.png"
+       alt="LDAC — Luminescence Dose and Age Calculator">
+</div>
+
+<div class="ok"><b>Every figure of this guide comes from the demo the program
+ships with.</b> Choose <i>File &rarr; Load Demo</i> and press
+<span class="kbd">F5</span> to follow it: sample ZJU23105 (quartz, 63–100 µm,
+32 aliquots) gives CAM 93.33 ± 3.27 Gy, 3.20 Gy/ka and an age of
+29.13 ± 1.8 ka. The project itself is <a href="examplesForm/ZJU23105Q%20(63-100)%20Fermi_LDAC%20(v2.0.1).ldac" download>ZJU23105Q (63-100) Fermi_LDAC (v2.0.1).ldac</a>.</div>
+
+<nav class="toc">
+  <a href="#start">1. About LDAC</a>
+  <a href="#promo">Introduction film</a>
+  <a href="#download">2. Download and installation</a>
+  <a href="#window">3. The window and a project</a>
+  <a href="#sample">4. Sample information</a>
+  <a href="#dose">5. Dose rate information</a>
+  <a href="#sequence">6. Measurement sequence and pretreatment</a>
+  <a href="#aliquots">7. Equivalent-dose data</a>
+  <a href="#sar">8. SAR / BINX analysis</a>
+  <a href="#preheat">9. PH-DR visualization</a>
+  <a href="#calculate">10. Dose rate and age</a>
+  <a href="#models">11. De statistics and figures</a>
+  <a href="#agemodels">12. Age models</a>
+  <a href="#fading">13. Fading and the KF-De correction</a>
+  <a href="#fastratio">14. Fast ratio and component fitting</a>
+  <a href="#report">15. Report and export</a>
+  <a href="#settings">16. Preferences and criteria</a>
+  <a href="#ai">17. AI assistant</a>
+  <a href="#appendix">Appendix</a>
+  <a href="#training-video">Quick-start video</a>
+</nav>
+
+<h2 id="start">1. About LDAC</h2>
+
+<p><a href="https://osl-ldac.gicp.fun/" target="_blank" rel="noopener"><b>Luminescence
+Dose and Age Calculator (LDAC v2.0.1)</b></a> is a comprehensive software package
+for luminescence equivalent dose (<i>D</i><sub>e</sub>) and burial age
+calculations, developed as a complete rebuild of the original Excel/VBA-based
+LDAC v1.3 (Liang &amp; Forman, 2019). It addresses the key statistical
+considerations involved in determining equivalent doses, dose rates, burial
+ages and their associated uncertainties, providing an efficient, accurate and
+reliable solution for the entire luminescence dating workflow.</p>
+
+<p style="color:#7030a0;font-style:italic;margin-bottom:2px">To get to know LDAC, start with this 2 min 10 s introduction film…</p>
+<figure id="promo" style="margin-top:4px">
+  <video controls preload="metadata" playsinline poster="user_guide_images/promo_video_poster.jpg"
+         style="width:100%;border:1px solid var(--line);border-radius:6px;background:#000">
+    <source src="user_guide_images/LDAC_Promo_v2.0.1_EN_VO.mp4" type="video/mp4">
+    Your browser cannot play HTML5 video &mdash;
+    <a href="user_guide_images/LDAC_Promo_v2.0.1_EN_VO.mp4">download the video</a> instead.
+  </video>
+  <figcaption>LDAC v2.0.1 introduction film (2 min 10 s, English narration, Chinese and English subtitles). This film was produced by deepseek v4.1 flash from LDAC content.</figcaption>
+</figure>
+
+<p>The software integrates raw measurement data analysis, growth-curve fitting,
+equivalent-dose determination, statistical assessment, equivalent-dose
+calculation under different age models, environmental dose-rate correction,
+burial-age estimation and uncertainty propagation into a single platform.</p>
+
+<p>Building on the strengths of LDAC v1.0&ndash;v1.3, LDAC v2.0.1 works not only
+as a calculation tool but also as a comprehensive data-management system: users
+can enter, maintain, store, update and retrieve all primary data of a dating
+project, which keeps the analytical results traceable and reproducible years
+later. Because data are entered only once and used throughout the workflow, the
+risk of transcription errors between platforms is minimised. Laboratory
+measurement reports can also be generated directly from the data and the
+results, so the reported values match the analysis.</p>
+
+<p>Since LDAC v1.0 was released in January 2020, the software has been adopted
+as a standard calculation tool by more than ten luminescence dating laboratories
+in China and abroad. <b>LDAC v2.0.1 is a major upgrade: the previous version was
+rebuilt from the ground up, with a wide range of new features introduced.</b> In
+particular, the dose-rate calculation is now more transparent, and every step of
+it can be inspected, traced and independently verified.</p>
+
+<figure>
+  <img src="user_guide_images/01_workflow.png"
+       alt="One sample from the reader's file to the age report">
+  <figcaption>Fig. 1 &nbsp;One sample from end to end: the file of the reader is
+  read and its discs analysed; sample and dose-rate information are entered;
+  doses are transferred to the aliquot table and then to the statistical and
+  age-model calculations; and a report is generated. All steps are completed
+  in one program and stored in one project file. Each box identifies the
+  relevant page; the appendix gives the complete workflow.</figcaption>
+</figure>
+
+<h3>What this edition adds to LDAC v1.3</h3>
+<table>
+  <tr><th>New in v2.0.1</th><th>What it means for the work</th></tr>
+  <tr><td>Rebuilt interface</td><td>One page for each analysis step instead of
+      a workbook of sheets; the appendix gives the recommended workflow.</td></tr>
+  <tr><td>BINX analysis</td><td>Reads instrument <code>.binx</code> files
+      directly, without prior data screening. Natural signals and growth curves
+      are identified and fitted for each disc. Nine dose-response models are
+      available, including linear and polynomial models, saturating
+      exponentials, the general-order kinetics model of Guralnik et al. (2015),
+      and the OTOR and TTOR models of Kitis et al. (2025). The workflow runs
+      from the instrument file to the age report.</td></tr>
+  <tr><td>Fading correction and ADM</td><td>Feldspar <i>g</i>-value measurement
+      and KF-D<sub>e</sub> correction (chapter 13), plus the Average Dose Model
+      alongside CAM, MAM, MAX, and FMM (chapter 12).</td></tr>
+  <tr><td>Gamma spectrometry</td><td>Enter the activities of five nuclides:
+      <sup>238</sup>U, <sup>226</sup>Ra, <sup>210</sup>Pb,
+      <sup>232</sup>Th, and <sup>40</sup>K. LDAC then assesses uranium-series
+      disequilibrium, including radon loss and the Ra/U and Pb/Ra ratios
+      (chapter 5).</td></tr>
+  <tr><td>Layered burial model</td><td>Calculates the gamma dose rate for a
+      sample in two or three layers from the U, Th, and K concentrations of
+      each layer, the sampling layer, and the distance to each boundary
+      (chapter 5). This supports accurate dose-rate estimates for strongly
+      heterogeneous sequences, including samples collected at a stratigraphic
+      boundary.</td></tr>
+  <tr><td>PH-DR visualisations</td><td>Displays and evaluates preheat-plateau
+      and dose-recovery experiments on a dedicated page (chapter 9).</td></tr>
+  <tr><td>Single grains</td><td>Calibrates the radiation-source strength of
+      each disc hole, either manually or from a workbook, and provides a
+      workflow designed for single-grain data (chapter 8).</td></tr>
+</table>
+
+<p>For the complete update history and download information, open
+<i>About</i> from the menu bar.</p>
+
+<h2 id="download">2. Download and installation</h2>
+
+<p>LDAC is distributed as a <b>portable build</b> for each supported system. It
+runs directly from the extracted folder and requires no installation. Write to
+<b>Peng Liang, Zhejiang University</b>
+(<a href="mailto:pliang@zju.edu.cn">pliang@zju.edu.cn</a>) to ask for a beta
+build — the release of this edition will be online as soon as possible.</p>
+
+<h3>Portable build</h3>
+<ol>
+  <li>Unpack the folder of your system (<code>LDACv2.0.1-Windows-x64</code>,
+      <code>-Mac-x64</code> or <code>-Linux-x64</code>).</li>
+  <li>Start it: <code>LDAC.exe</code> (Windows), <code>LDAC.app</code> (macOS),
+      or <code>./run_LDAC.sh</code> (Linux).</li>
+  <li><i>File &rarr; Create Shortcut</i> puts an entry on the desktop and in the
+      Start menu (on macOS it copies the application into Applications and
+      leaves a link on the desktop). Run it again if the folder is moved.</li>
+</ol>
+
+<h3>Double-clicking a file</h3>
+<ul>
+  <li><i>File &rarr; Associate .ldac</i> — associate LDAC project files with
+      this copy of LDAC.</li>
+  <li><i>File &rarr; Associate .binx</i> — associate BINX measurement files
+      with this copy of LDAC.</li>
+  <li>Linux writes no association of its own: the build ships a
+      <code>.desktop</code> file — run <code>extras/install menu entry.sh</code>
+      once in the program folder.</li>
+</ul>
+
+<h3>Settings files</h3>
+<p>Your settings (analyst, workspace, criteria, and reader calibration) are
+stored in <code>localconfig.json</code> in the program folder and saved when
+you select <i>OK</i> in a dialog. Default values are stored in
+<code>ldacpy/parameters/factory_settings.json</code>. LDAC never modifies this
+file, so it can be edited before distributing a copy.</p>
+
+<h2 id="window">3. The window and a project</h2>
+
+<p>The window contains pages arranged in the usual analysis order.</p>
+
+<table>
+  <tr><th>Page</th><th>What you do there</th></tr>
+  <tr><td><b>SAR / BINX analysis</b></td><td>Read a measurement file, set the
+      integration window and models, then transfer equivalent doses to the
+      table.</td></tr>
+  <tr><td><b>Summary</b></td><td>Sample, dose-rate inputs, the aliquot table, the
+      results, and age.</td></tr>
+  <tr><td><b>De Calculation</b></td><td>Statistics, the figures and the models
+      that are ticked</td></tr>
+  <tr><td><b>Age Models</b></td><td>Parameters and run buttons of the MAM, MAX,
+      FMM and ADM</td></tr>
+  <tr><td><b>FR and Component fitting</b></td><td>Fast ratio and the components
+      of one decay curve</td></tr>
+  <tr><td><b>PH-DR visualization</b></td><td>Preheat plateau and dose-recovery
+      experiments</td></tr>
+  <tr><td><b>Fading Correction</b></td><td>The <i>g</i>-value of a feldspar</td></tr>
+  <tr><td><b>Age-depth model</b></td><td>The Bayesian age–depth model of a section: the samples are fitted together under the order of their depths (the page is still under test and asks for a password, which the author gives on request)</td></tr>
+  <tr><td><b>Batch Dose Rate</b></td><td>Dose rates of many samples at once</td></tr>
+</table>
+
+<h3>A project</h3>
+<ul>
+  <li><b>New</b> (<span class="kbd">Ctrl+N</span>) starts an empty analysis.</li>
+  <li><b>Open</b> (<span class="kbd">Ctrl+O</span>, or <span class="kbd">Ctrl+I</span>)
+      reads a <code>.ldac</code> project, <i>imports</i> an older LDAC workbook
+      (<code>.xlsm</code>, <code>.xlsx</code> — nothing is written back), or
+      reads a <code>.binx</code> measurement into the SAR page.</li>
+  <li><b>Save</b> / <b>Save As</b> (<span class="kbd">Ctrl+S</span>,
+      <span class="kbd">Ctrl+Shift+S</span>) write the whole analysis: sample,
+      dose-rate inputs, sequence, aliquot table, settings, the figures of each
+      page and the state of the SAR and FR pages.</li>
+  <li><b>Undo</b> / <b>Redo</b> (<span class="kbd">Ctrl+Z</span>,
+      <span class="kbd">Ctrl+Shift+Z</span>) revert or restore changes;
+      <span class="kbd">F5</span> reruns the analysis.</li>
+</ul>
+
+<h2 id="sample">4. Sample information</h2>
+
+<p>The upper-left panel of the <i>Summary</i> page records the sample identity:
+<i>Lab ID</i>, <i>Field No.</i>, locality, additional information, sediment
+type, reader, analyst, submitter, and submission date.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/02_panel_sample.png"
+       alt="The sample panel">
+  <figcaption>Fig. 2 &nbsp;The sample panel.</figcaption>
+</figure>
+
+<h3>The map of the location</h3>
+<p>Coordinates may be entered in decimal degrees, degrees–minutes, or
+degrees–minutes–seconds. The map centres on the location and displays a marker.
+<i>Elevation</i>, in metres above sea level, is used in the cosmic dose-rate
+calculation; valid values range from <b>−500 to 8848.86 m</b>. <i>Depth</i> is
+the depth below the ground surface.</p>
+
+<p>The small icon under <i>Depth</i> opens the <b>overburden water</b> sheet:
+the metres of water that stood over the sample while it was buried — a lake,
+a river, the sea. The water is overburden as much as the sediment is, so with a
+water depth entered the cosmic dose rate is read at
+<i>water depth × 1.0 + depth × bulk density</i>, in hg/cm², instead
+of at <i>depth × bulk density</i> alone; <b>No water</b> puts the sample back
+under the sediment alone, and the sheet says what the two columns add up to
+while the number is typed.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/02b_map_location.png"
+       alt="The location map">
+  <figcaption>Fig. 3 &nbsp;The map, the coordinates and the elevation.</figcaption>
+</figure>
+
+<h3>Auto fill sample info</h3>
+<p><i>Auto fill sample info</i> reads a sample <b>submission form</b> and uses
+the row matching the lab number to fill the panel: field number, coordinates,
+elevation, depth, locality, sediment type, submitter, and date. Fields not
+provided by the form retain their existing values, so incomplete forms do not
+erase manually entered information.</p>
+
+<p>Headings are recognised by their wording in either Chinese or English
+(<code>样品区域</code> / <code>Site</code>,
+<code>野外编号</code> / <code>Field ID</code>,
+<code>经度</code> / <code>Longitude</code>,
+<code>高程</code> / <code>Altitude</code>), so the form need not keep
+one fixed layout.</p>
+
+<figure>
+  <img src="user_guide_images/31_submission_form_ZJU.png"
+       alt="The submission form of the ZJU luminescence laboratory">
+  <figcaption>Fig. 4 &nbsp;The submission form of this laboratory: one row
+  per sample, the field data on the left, the submitter, the date and the
+  comments beside it. A ready-made form, <a
+  href="examplesForm/ZJUL_SubmissionForm-2026.xlsx"
+  download>ZJUL_SubmissionForm-2026.xlsx</a>, comes with the program.</figcaption>
+</figure>
+
+<h2 id="dose">5. Dose rate information</h2>
+
+<p>This panel contains all inputs used to calculate the dose rate. Empty fields
+are excluded from the calculation.</p>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:573px"
+         src="user_guide_images/03_panel_dose_rate.png"
+         alt="The dose-rate panel, gamma spectrometry unticked">
+    <figcaption>Fig. 5 &nbsp;<i>&gamma; spectrometry</i> <b>unticked</b>: the
+    four element concentrations can be entered manually or read with <i>Auto
+    fill elements</i>; the radon-chain fields below are inactive.</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:573px"
+         src="user_guide_images/03b_panel_dose_params.png"
+         alt="The dose-rate panel, gamma spectrometry and the layer model
+              ticked">
+    <figcaption>Fig. 6 &nbsp;<i>&gamma; spectrometry</i> <b>ticked</b>: the
+    element concentrations are supplied by the report and locked, while radon
+    loss and the two ratios become available. <i>Apply layer model</i> is also
+    selected, so its icon is shown; it displays <i>not configured</i> until the
+    layer table has been completed.</figcaption>
+  </figure>
+</div>
+
+<h3>Grain size and etching</h3>
+<ul>
+  <li><b>Grain size</b>: lower and upper limits in µm. Below <b>60 µm</b>, the
+      fine fraction retains part of the alpha dose; this is described by the
+      a-value.</li>
+  <li><b>Etching medium</b>: <code>40% HF</code>, <code>10% HF</code>,
+      <code>30% H2SiF6</code> or <code>None</code>. It decides the unit of the
+      <i>Etch time</i>: HF etching is measured in minutes and the other media
+      in days. It also determines whether etch depth is corrected. No correction
+      is applied for <code>None</code>, bulk H2SiF6 etching, or grains smaller
+      than <b>40 µm</b>.</li>
+  <li><b>Etch depth</b> 18–22 µm by default, the laboratory default
+      for HF; the mark <img class="mark" src="user_guide_images/icon_etch.png" alt="the mark of the etch table" width="18" height="18"> after the row opens the etching
+      experiments on which it is based (Fig. 14).</li>
+</ul>
+
+<h3>Element concentrations</h3>
+<ul>
+  <li>U, Th, Rb in <code>ppm</code> or <code>Bq/kg</code>; K as
+      <code>% K2O</code>, <code>% K</code> or <code>Bq/kg</code>. The box
+      converts what it is given; the calculation always works in ppm and % K.</li>
+  <li><b>Internal</b> radionuclides (inside the grain) go in the same units.</li>
+  <li><b>Rb from K</b> calculates the rubidium instead of asking for it.</li>
+  <li><b>Water</b> in % of dry weight, <b>organic content</b> in % if the sample
+      has one.</li>
+</ul>
+
+<h3>Auto fill elements</h3>
+<p>The button below <b>Rubidium (Rb)</b> imports U, Th, K, and Rb, including
+their uncertainties and units, from an element-concentration table. The
+matching row is identified by <b>Lab ID</b>. Supported files are CSV, TSV, TXT,
+and Excel workbooks (<code>.xls</code>, <code>.xlsx</code>, and
+<code>.xlsm</code>); LDAC v1.0–v1.3 workbooks are read from their
+<i>Summary</i> page.</p>
+<ul>
+  <li>The button is disabled until <i>Lab ID</i> is entered, because this value
+      identifies the source row.</li>
+  <li>An element the table gives without an error gets <b>2 %</b> of its value
+      (<b>5 %</b> for potassium); the log line then says <i>error assumed</i>.</li>
+  <li>Existing values are <b>checked</b> rather than silently overwritten:
+      matching values flash green; conflicting values retain a <b>red
+      outline</b> until edited or until another table is read.</li>
+  <li>While a gamma-spectrometry report owns the four rows, the button and the
+      rows are switched off: the contents then come from that report.</li>
+</ul>
+
+<h3>Gamma spectrometry</h3>
+<p>A gamma-spectrometry report provides five activities:
+<sup>238</sup>U, <sup>226</sup>Ra, <sup>210</sup>Pb, <sup>232</sup>Th, and
+<sup>40</sup>K. U, Th, and K concentrations are derived from
+<sup>238</sup>U, <sup>232</sup>Th, and <sup>40</sup>K. The
+<sup>226</sup>Ra / <sup>238</sup>U ratio evaluates uranium-series
+disequilibrium above radon, while <sup>210</sup>Pb / <sup>226</sup>Ra is used
+to calculate <b>radon loss</b>.</p>
+
+<p>Selecting <b><i>&gamma; spectrometry</i></b> assigns the four element rows
+to the report and locks them against manual editing. The three uranium-chain
+fields below become available. Figures 5 and 6 show the panel before and after
+this option is selected.</p>
+
+<p>A small <b>icon</b> <img class="mark" src="user_guide_images/icon_gamma.png" alt="gamma-spectrometry icon" width="18" height="18"> appears beside the option. It opens the five-activity
+dialog (Fig. 7), which displays the two decay chains and writes U, Th, K,
+radon loss, and the two chain ratios back to the panel. Activities are converted
+using the selected <i>Conversion</i> factor set. An activity without an
+uncertainty is assigned <b>2 %</b> of its value (<b>5 %</b> for potassium).</p>
+
+<figure>
+  <img src="user_guide_images/03c_gamma_spectrometry.png"
+       alt="The sheet of the five gamma-spectrometry activities">
+  <figcaption>Fig. 7 &nbsp;The mark behind the tick opens the activities of the
+  report: ²³⁸U, ²²⁶Ra, ²¹⁰Pb, ²³²Th, and ⁴⁰K, with their uncertainties in
+  Bq/kg. The dialog also displays the two decay chains and transfers U, Th, K,
+  radon loss, and the two chain ratios to the panel.</figcaption>
+</figure>
+
+<h3>Water content</h3>
+<p><i>Water</i> is the water content of the sample, expressed as a percentage of
+dry weight. The <b>drop icon</b> <img class="mark" src="user_guide_images/icon_water.png" alt="water-content chart icon" width="18" height="18"> opens <i>Water content and dose rate</i> (Fig. 8). It
+holds the current concentrations, grain size, burial depth, and conversion
+factors constant while sweeping water content across the axis. Drag the marker
+along the curve to read the dose rate at another water content and its change
+relative to the sample value. When an equivalent dose (De) is already on the
+page - the selected age model's, or one typed under <i>Input De</i> - the age it
+gives at each water content (De / Dr, iterated with PADM2M) is drawn on the
+right-hand axis as well. This is a reference tool and does not change the
+water-content field. Similar icons are available beside the attenuation lists
+and radon-loss field.</p>
+
+<h3>Radon loss</h3>
+<p><i>Radon loss</i> is the fraction of <sup>222</sup>Rn that left the sample
+before decaying. A value of <b>0</b> represents equilibrium at radon in the
+uranium series; <b>100</b> represents complete radon loss. The <b>icon</b>
+<img class="mark" src="user_guide_images/icon_radon.png" alt="radon-loss chart icon" width="18" height="18"> opens <i>Radon loss and dose rate</i> (Fig. 9). It holds
+the current page inputs constant while sweeping radon loss from 0 to 100 %.
+The sample value is marked on the curve, and the marker can be dragged to
+inspect other values. Like the water-content chart, it is a reference tool and
+does not modify the sample.</p>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:380px" src="user_guide_images/03d_water_contents.png"
+         alt="Dose rate against water content">
+    <figcaption>Fig. 8 &nbsp;<i>Water content and dose rate</i>: the total
+    curve with its four components, the dashed line at the water content the
+    sample is computed with, and the marker dragged to 29.2 % — 2.818
+    against 3.204 mGy/yr, 12.1 % lower.</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:380px" src="user_guide_images/03e_radon_loss.png"
+         alt="Dose rate against the radon loss">
+    <figcaption>Fig. 9 &nbsp;<i>Radon loss and dose rate</i>: the total curve
+    over its four components, the loss of the sample (0.0 %) marked, and the
+    marker dragged to 40.1 % — 3.062 against 3.204 mGy/yr, 4.4 %
+    lower.</figcaption>
+  </figure>
+</div>
+
+<h3>Dose rate parameters</h3>
+
+<table>
+  <tr><th>Row</th><th>Choices</th></tr>
+  <tr><td>Conversion factors</td><td><code>Adamiec1998</code>,
+      <code>Guérin2011</code> (default), <code>Liritzis2013</code>,
+      <code>Cresswell2018</code></td></tr>
+  <tr><td>Alpha grain attenuation</td><td><code>Bell1980</code>,
+      <code>Brennan1991</code> (default), <code>Martin2014</code></td></tr>
+  <tr><td>Beta grain attenuation</td><td><code>Mejdahl1979</code>,
+      <code>Brennan2003</code>, <code>Guérin2012-Q</code> (default),
+      <code>Guérin2012-F</code></td></tr>
+  <tr><td>Etch attenuation</td><td>alpha: <code>Bell1979</code>; beta:
+      <code>Bell1979</code> or <code>Brennan2003</code></td></tr>
+  <tr><td>a-value, bulk density</td><td>the alpha efficiency and the density in
+      g/cm³ (1.6 by default)</td></tr>
+</table>
+
+<p>Four rows in this section include a small <b>icon</b>. Click it to open the
+source table for the selected parameter set or a curve with the current sample
+value marked:</p>
+
+<table>
+  <tr><th>Mark behind</th><th>What it opens</th></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_conversion.png" alt="conversion-factor table icon" width="18" height="18"> <i>Conversion</i></td><td>The nine factors in the selected set:
+      α, β, and γ factors for U, Th, K, and Rb, with their
+      uncertainties.</td></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_attenuation.png" alt="attenuation-curve icon" width="18" height="18"> <i>α grain atten.</i></td><td>The selected attenuation curve against
+      grain size, with the current sample range marked.</td></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_attenuation.png" alt="attenuation-curve icon" width="18" height="18"> <i>β grain atten.</i></td><td>The corresponding beta attenuation curve,
+      marked at the same grain size.</td></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_attenuation.png" alt="attenuation-curve icon" width="18" height="18"> <i>β etch atten.</i></td><td>The selected curve against etch depth,
+      marked at the current sample depth.</td></tr>
+</table>
+
+<p>The <i>α efficiency</i> row has its own icon <img class="mark" src="user_guide_images/icon_a_value.png" alt="alpha-efficiency table icon" width="18" height="18">. It opens the a-value table of
+Durcan et al. (2015); for example, the value for coarse quartz is
+0.10 ± 0.02 (Fig. 15).</p>
+
+<p>Figures 10–13 show these four dialogs for the demo sample (63–100 µm,
+etch depth 18–22 µm, Guérin et al., 2011 conversion factors).</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/03f_conversion_table.png"
+       alt="The conversion factors of the four sets">
+  <figcaption>Fig. 10 &nbsp;The nine factors of all four sets, the one in use
+  (Guérin et al., 2011) highlighted in amber, including its name, values, and
+  uncertainties. The other three sets are greyed out. The lower section lists
+  uranium factors before and after <sup>222</sup>Rn loss. Zoom in to read the
+  wide table.</figcaption>
+</figure>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:320px"
+         src="user_guide_images/03g_alpha_grain_attenuation.png"
+         alt="Alpha grain-size attenuation of the set">
+    <figcaption>Fig. 11 &nbsp;The alpha grain-size attenuation of
+    Brennan1991: U, Th, and combined-factor curves, with the sample range of
+    63–100 µm shaded. The dashed line is the mean value used in the dose-rate
+    calculation.</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:320px"
+         src="user_guide_images/03h_beta_grain_attenuation.png"
+         alt="Beta grain-size attenuation of the set">
+    <figcaption>Fig. 12 &nbsp;The same for beta
+    (Guérin2012-Q), marked at the sample grain size.</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:320px"
+         src="user_guide_images/03i_beta_etch_attenuation.png"
+         alt="Beta etch attenuation of the set">
+    <figcaption>Fig. 13 &nbsp;The beta attenuation against the etch depth
+    (Brennan2003), marked at the sample etch depth of 18–22 µm.</figcaption>
+  </figure>
+</div>
+
+<p>Two additional icons work in the same way. The icon beside <i>Etch depth</i>
+in the sample panel opens the HF-etching experiments underlying the 18–22 µm
+range: material removed after 10, 20, 40, and 60 minutes for each mineral,
+acid strength, and stirring condition (Duval et al., 2018). The icon beside
+<i>α efficiency</i> opens the published a-values (Durcan et al., 2015). Both
+dialogs are reference tables; neither changes the sample.</p>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:350px"
+         src="user_guide_images/03j_etch_table.png"
+         alt="The etching experiments behind the etch depth">
+    <figcaption>Fig. 14 &nbsp;HF-etching experiments underlying the selected
+      etch depth: material removed after 10, 20, 40, and 60 minutes for quartz
+      in 40 % HF and K-feldspar in 10 % HF. The column and row for this sample
+      (quartz, 40 % HF, 40 min) are highlighted in amber. The upper panel shows
+      the alpha dose removed by etching against etch depth, with the sample's
+      18 µm depth marked.</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:350px"
+         src="user_guide_images/03l_a_value_table.png"
+         alt="The published a-values">
+    <figcaption>Fig. 15 &nbsp;The published a-values, per mineral and grain
+    size, each with the paper it comes from; the value of this sample
+    (0.100 ± 0.020, coarse quartz) is printed in the heading.</figcaption>
+  </figure>
+</div>
+
+<p>Ticking <b><i>User-specified dose rates</i></b> replaces the calculated alpha,
+beta, gamma, cosmic and internal dose rates with your own values (in the unit of
+the <i>ka</i> / <i>yr</i> switch); the fields appear below the tick.</p>
+
+<h3>Layered burial model</h3>
+<p>Ticking <i>Apply layer model</i> scales the gamma dose rate by the layers
+around the sample — two layers, or three with a bed in between. The small
+column <img class="mark" src="user_guide_images/icon_layer_model.png" alt="the mark of the layer model" width="18" height="18"> that appears behind the tick opens the table (Fig. 16): the U, Th and
+K of each layer, the layer the sample came from, the distance <i>d</i> from
+the sample to the boundary and, for three layers, the thickness <i>t</i> of
+the bed. The three concentrations of the panel are written into the row of
+the sampling layer, and a table filled in from nothing writes its sampling
+layer back into the panel, so a sample can be entered in either place. Untick
+the box and the table, its numbers and the column go.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/03k_layermodel.png"
+       alt="The table of the layered burial model">
+  <figcaption>Fig. 16 &nbsp;<i>Layered burial model</i>: the three layers
+  with their U, Th and K, the sampling layer B, <i>d</i> = 10 cm and
+  <i>t</i> = 20 cm. On the left the curve of U against <i>d</i> — solid: the
+  fraction of the nuclide's dose rate, broken: the contribution of the
+  layer — on the right the burial column with the 30 cm within which most of
+  the gamma dose rate is gathered. The three layers contribute 12.0, 76.1
+  and 12.0 % here.</figcaption>
+</figure>
+
+<h3>Cosmic dose rate</h3>
+<p>The mark <img class="mark" src="user_guide_images/icon_cosmic.png" alt="the mark of the cosmic sheet" width="18" height="18"> behind the <i>Age estimate</i> row opens the four figures the
+cosmic dose rate of the sample is read from (Fig. 17): <b>A</b> the
+standard curve of the dose rate against the depth, <b>B</b> the table of
+the geomagnetic field-strength correction, <b>C</b> the altitude factor of
+the elevation and <b>D</b> the three parameters F, J and H. Everything is
+held as the panel stands it — the age range, the coordinates, the depth,
+the density and the elevation — and the footer prints the numbers the
+calculation used for this sample: F, J, H, <i>f</i><sub>s</sub>,
+<i>f</i><sub>h</sub>, the sea-level dose rate and the cosmic dose rate.
+Nothing is written back into the sample.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/02c_cosmic_dose_rate.png"
+       alt="The cosmic dose rate of the sample in four figures">
+  <figcaption>Fig. 17 &nbsp;<i>Cosmic dose rate calculations</i>: <b>A</b> the
+  dose rate against the depth in hg/cm² with the two fits of Prescott &amp;
+  Hutton and the depth of the sample, <b>B</b> the field-strength
+  correction <i>f</i><sub>s</sub> over the age range and the geomagnetic
+  latitude, with the cell of this sample marked (λ = 37.1°), <b>C</b> the
+  altitude
+  factor (<i>f</i><sub>h</sub> = 1.474 at 1.1 km) and <b>D</b> F, J and H.
+  The footer gives D<sub>c</sub> = 0.1628 mGy/yr for this sample.</figcaption>
+</figure>
+
+<h3>Batch Dose Rate</h3>
+<p>The <i>Batch Dose Rate</i> page computes the dose rate of many samples from a
+table and writes the result back into the table.</p>
+
+<h2 id="sequence">6. Measurement sequence and pretreatment</h2>
+
+<p>The panel records how the run was measured, so the project carries the
+protocol and not only the numbers.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/04_panel_sequence.png"
+       alt="The sequence panel">
+  <figcaption>Fig. 18 &nbsp;The sequence and the pretreatment.</figcaption>
+</figure>
+
+<ul>
+  <li><b>Protocol</b> — SAR, pIRIR, TT-OSL … — is the measurement sequence the
+      run was measured with. The <b>name of the measurement file carries it</b>,
+      so <i>Info Check</i> fills it in (below) or it is picked here by hand.
+      Beside it stand the <b>irradiation date</b>, the stimulation power, preheat
+      and cutheat, the test dose and the stimulation time, the beta strength
+      (e.g. 70 %) and the plate diameter.</li>
+  <li><b>Dating mineral</b>: <code>Quartz</code>, <code>K-Feldspar</code>,
+      <code>Polymineral</code> or <code>Other</code>; the list is editable.</li>
+  <li><b>Sequence</b>: one row per step, a <i>dose</i> step with its series, a
+      <i>heat</i> step with temperature and time, a <i>stim</i> step with the
+      light source as well. The steps are read out of the measurement files
+      (<code>.binx</code>, <code>.SEQ</code>) and the logs of a run when the
+      program is given them.</li>
+</ul>
+
+<p><b>How the sequence gets in.</b> <i>Info Check</i> on the toolbar opens on
+<b>the measurement file of the sample and the sequence file beside it</b>
+(<code>.SEQ</code>, or the <code>.sec</code> the sequence editor saved), so the
+right file is found without browsing. The recorded steps are then laid beside
+the <i>Record sequence information</i> table, one row each, and every row the
+file can answer is marked; <b>Update</b> writes what the files say into the form
+— the Lab ID, the grain size, the dating protocol, the reader of the file and
+the steps of the sequence.</p>
+
+<p>The dialog lists one check per row: <b>Lab ID</b>, <b>grain size</b>,
+<b>dating protocol</b>, the name stored in the files, the <b>reader</b> and its
+System ID, file names, and each sequence step with its dose, preheat, cutheat,
+and measurement conditions. <i>In LDAC</i> is shown alongside <i>In the
+files</i>. The <i>Result</i> column reports <b>matches</b>, <b>differs</b>
+(the file value is red), <b>incomplete</b>, or <b>cannot be read</b>.
+<i>Update</i> updates one row, <i>Update all</i> updates all differing rows, and
+<i>Check again</i> rereads the files. A summary at the bottom counts the
+results, while <i>What was read from the file</i> shows the original source
+text.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/33_InfoCheck.png"
+       alt="The info check of the measurement files">
+  <figcaption>Fig. 19 &nbsp;<i>Info Check</i> of one measurement: the sample
+  number, grain size, protocol, and reader stored in the file are compared with
+  the values in LDAC; the sequence steps are listed below. Four of the seven
+  checks match and three differ (red). <i>Update</i> copies the file value into
+  the form.</figcaption>
+</figure>
+
+<h3>Naming the measurement files</h3>
+<p><i>Info Check</i> reads information from file names. For efficient batch
+analysis, use a consistent naming convention. The laboratory number should be
+the unique sample identifier, and each sequence file should be named</p>
+
+<p><code>LabID (grain size) (discs)_protocol_reader.binx</code></p>
+
+<p>For example: <code>ZJU23105 (63-100) (1-8)_dSAR_Fermi.binx</code>. The lab
+number, grain size, and disc range precede the final underscore; the protocol
+and reader follow it. LDAC therefore reads the protocol from the name and the
+remaining details from the file. Quartz is the default and needs no suffix.
+Add <code>KF</code> or <code>PM</code> after the lab number for K-feldspar or
+polymineral samples, for example
+<code>ZJU23105KF (63-100) (1-8)_pIRIR_Fermi.binx</code>. Saved projects use
+the same order and spell out the mineral code, for example
+<code>ZJU23105Q (63-100) Fermi_LDAC (v2.0.1).ldac</code>.</p>
+
+<p><b>Reader and irradiation date</b> are stored for each file. With
+<b>Auto date</b> selected, LDAC uses the date recorded in each file. With
+<i>Multi-readers</i> selected, each row can have its own date; blank rows use
+the panel's <i>Irradiation date</i>. A single date for the entire table implies
+one radiation-source strength for the sample.</p>
+
+<h2 id="aliquots">7. Equivalent-dose data</h2>
+
+<p>The aliquot table contains the data used by every model: one row per disc
+with its <i>D</i><sub>e</sub> and uncertainty, recycling ratio, recuperation,
+fast ratio, and IR depletion.</p>
+
+<figure>
+  <img src="user_guide_images/06_table_aliquots.png"
+       alt="The aliquot table">
+  <figcaption>Fig. 20 &nbsp;The aliquot table.</figcaption>
+</figure>
+
+<h3>Where the rows come from</h3>
+<ul>
+  <li>the <i>SAR / BINX analysis</i> page, after <i>Analyze all aliquots</i>
+      and <i>Transfer data</i> (chapter 8);</li>
+  <li>a summary table of <b>Analyst</b> (<code>.anr</code>), read by its
+      column names (<code>ED</code>, <code>ED_Err</code>, <code>Recup1</code>,
+      <code>RR1</code> …);</li>
+  <li>an <b>LDAC workbook</b> (<code>.xlsm</code> / <code>.xlsx</code>);</li>
+  <li>the keyboard, or a paste from a spreadsheet.</li>
+</ul>
+
+<h3>The <i>Use</i> box and the criteria</h3>
+<ul>
+  <li>A row is included when <b>Use</b> is selected <i>and</i> both
+      <i>D</i><sub>e</sub> and its uncertainty are available. Negative doses
+      are included unchanged; only Normal statistics can use them
+      (chapter 11).</li>
+  <li><i>Accept criteria</i> <b>mark</b> a row: the cell is coloured and its
+      tooltip identifies the failed limit. Criteria never reject a row
+      automatically; use <i>Use</i> or the context menu to make that decision.</li>
+  <li>Each value is assessed with its own uncertainty. It is marked only when
+      it remains outside the limit after that uncertainty is considered.</li>
+</ul>
+
+<p>The <i>De</i> column is in seconds for a timed reader and in Gy otherwise.
+The two units are converted using the sample radiation-source strength. A table
+with <b>more than one</b> source strength has no single seconds scale, so
+conversion is disabled and values remain in Gy.</p>
+
+<h2 id="sar">8. SAR / BINX analysis</h2>
+
+<p>This page converts a measurement file into equivalent-dose data.</p>
+
+<figure>
+  <img src="user_guide_images/16_window_sar_analysis.png"
+       alt="The SAR / BINX analysis page">
+  <figcaption>Fig. 21 &nbsp;The SAR / BINX analysis page.</figcaption>
+</figure>
+
+<h3>Reading a file</h3>
+<ol>
+  <li><i>File &rarr; Open</i> a <code>.binx</code> / <code>.bin</code> file, or
+      drop it on the page.</li>
+  <li>Select the <b>signal</b> — <code>OSL</code> or <code>IRSL</code> — and,
+      when relevant, the measurement temperature.</li>
+  <li>On every load, the <i>Data type</i> of the first signal record of each disc
+      (each grain for a single-grain file) and measurement condition is set to
+      <code>Natural</code>. <i>Data type (file)</i> still shows the original
+      value; it can be changed by hand in <i>Raw data</i>.</li>
+  <li>Set the <b>unit</b> used to report equivalent doses.</li>
+</ol>
+<p>The <i>Current file</i> list holds the <code>.binx</code> files of the working folder (the <i>Workspace</i>); <i>Browse…</i> reads a BINX file of any folder. Click the <i>Show Sequence</i> button below the <i>Current file</i> list to open the matching
+<code>.sec</code> (preferred; otherwise <code>.SEQ</code>) file beside the BINX in a window.</p>
+<p>The <i>Summary</i> page has the same <i>SEQ</i> button beside the
+<i>Dating protocol</i> list. Its window can select any <code>.sec</code> in the
+current folder; <i>Auto record SEQ</i> at the top right writes the selected
+sequence into the Summary table.</p>
+<p><i>Samples</i> shows only the interval the file explicitly gives for each
+set; a wholly empty set stays blank. The <i>Run</i> header and Set rows have
+the same height. With a sequence file, <i>Recycl.</i> selects identical test
+conditions at the same irradiation; <i>IR deplet.</i> compares the same
+irradiation with and without IR excitation, with IR as the numerator.</p>
+
+<figure>
+  <img src="user_guide_images/17_window_sar_raw_decay.png"
+       alt="The raw data and the decay curve">
+  <figcaption>Fig. 22 &nbsp;The record, the decay curve and the integral
+  window.</figcaption>
+</figure>
+
+<h3>The integral window</h3>
+<ul>
+  <li>With <b>Auto channel</b> selected, the four channels are calculated from
+      the two durations: <i>Signal</i> (0.32 s) and <i>Background</i> (5.0 s),
+      measured after the reader run-up before the lamps reach full power.</li>
+  <li>The two durations - the channel widths - belong to the <b>settings of
+      this installation</b>: a width that is moved is written into
+      <code>localconfig.json</code> at once, and the next disc file opens on
+      the widths last used. A window a project carries still wins. A
+      single-grain file starts at 0.02 s of signal and 0.2 s of background
+      (chapter 8).</li>
+  <li>The arrows of the two duration boxes step by <b>one channel</b> of the
+      open record: 0.16 s where a channel lasts 0.16 s, 0.01 s on a
+      single-grain file. Without a file they keep the half second. A value
+      that stands between two channels is brought onto the nearest one
+      <b>in the direction of the click</b> first - 5.00 s goes up to 5.12 s
+      and down to 4.96 s - and the clicks behind it add or take one channel
+      each.</li>
+  <li>When it is cleared, enter the four channels manually; LDAC retains those
+      values.</li>
+  <li><b>Background mode</b>: <code>lbg</code> uses the final seconds of the
+      record, after the signal has decayed. <code>ebg</code> uses an equally
+      long interval immediately after the signal window, the early background
+      of a SAR protocol.</li>
+</ul>
+
+<h3>Models and options</h3>
+<table>
+  <tr><th>Item</th><th>Meaning</th></tr>
+  <tr><td>Decay model</td><td>the model the decay curves are fitted with</td></tr>
+  <tr><td>Growth model</td><td>the dose-response model: Linear, Quadratic, Cubic,
+      Exponential, Two exponentials, Exponential + linear, GOK, OTOR or TTOR
+      (chapter 1)</td></tr>
+  <tr><td>Previous BG for test</td><td>Reads the test dose against the
+      background of the previous record.</td></tr>
+  <tr><td>Use recycled</td><td>Includes the recycled point in the fit.</td></tr>
+  <tr><td>Through origin</td><td>the growth curve is fitted without an
+      intercept</td></tr>
+  <tr><td>Fit error</td><td><code>covariance</code> (the parameters and their
+      correlation), <code>chi2</code> (scaled by the reduced chi-square) or
+      <code>deviation</code> (the average deviation, what <i>Analyst</i>
+      uses)</td></tr>
+  <tr><td>Measurement error</td><td>an error of the measurement itself, added
+      in quadrature</td></tr>
+</table>
+
+<h3>Acceptance criteria</h3>
+<p>The <i>Acceptance criteria</i> group in the left column sets the limits a disc
+is judged by: <i>Recycling ratio limit</i> (%), <i>Max test dose error</i> (%),
+<i>Max paleodose error</i> (%), <i>Max Recup.</i> (in Lx/Tx, % of N or % of TD,
+chosen in the box beside it), <i>Min IR deplet.</i> and <i>Tn signal &gt; 3σ above BG</i>.
+Every criterion has a tick box of its own; only a ticked criterion is applied,
+and its limit box is enabled or greyed with it. A disc that misses a limit is
+written in red in the <i>Results</i> box but is only <b>marked</b> by default:
+tick <i>Reject a disc that misses a criterion</i> to have it rejected as well
+(a single-grain file opens with this ticked and is filtered by the criteria);
+cleared, the disc stays until <i>Accept</i> / <i>Reject</i> or the <i>Use</i> box
+of the aliquot table decides. <i>Use errors when applying criteria</i> (ticked
+by default) judges each limit with the error of the number, so a disc is marked
+only when it misses the limit even at its best.</p>
+
+<h3>Disc, grain and pseudo-SA</h3>
+<p><i>Aliquot mode</i> determines how LDAC reads a disc: <code>SA</code> for
+the whole disc, <code>SG</code> for one grain of a single-grain disc, or
+<code>PSA</code> for the summed grains of a single-grain disc. Disc runs open
+in <code>SA</code>; single-grain files open in <code>SG</code>.</p>
+
+<h3>Writing the results into the table</h3>
+<p><i>Analyze all aliquots</i> reads every disc of the file with the settings the
+page stands on; <i>D</i><sub>e</sub>, its uncertainty, the ratios and the
+recuperation first go into the <i>Sample data</i> table of this page, one line
+per disc. Records whose <i>Used</i> box is cleared in <i>Raw data</i> take no
+part in the analysis. When the run has been checked, press <i>Transfer data</i>:
+the lines that carry a dose are then written into the aliquot table of
+<i>Summary</i> — the row of the same file and disc is updated, a missing row is
+added, and the <i>Accept</i> / <i>Reject</i> marks and the integration window
+travel with the dose. Lines without a dose stay in the <i>Sample data</i> table
+and are named on the status line.</p>
+
+<h3>An interrupted run</h3>
+<p>A run that was stopped and restarted may be stored in two files. Open the
+first file and select <i>Merge BINX…</i>; LDAC joins records in measurement
+order and immediately loads the merged measurement.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/25_dialog_merge_binx.png"
+       alt="Merging two BINX files">
+  <figcaption>Fig. 23 &nbsp;<i>Merge BINX…</i>.</figcaption>
+</figure>
+
+<figure>
+  <img src="user_guide_images/26_window_sar_merge.png"
+       alt="The merged measurement read into the page">
+  <figcaption>Fig. 24 &nbsp;The merged measurement in the page: 248 curves of
+  8 discs, with records from the two files joined in measurement order. The
+  <i>Source</i> column identifies the originating file for each record, and a
+  disc split by the interruption is processed as one disc.</figcaption>
+</figure>
+
+<h3>The figures</h3>
+<p><i>Plot parameters</i> in the left column controls the figures displayed
+above the tables (Fig. 21). <i>Decay curves</i> and <i>Growth curve</i> are
+selected when a file opens; select any of the other five figures to add them.
+The ticked figures stand in one row in the order they were ticked: signal-reading
+figures first, dose-reading figures after them, each panel lettered in its top
+left corner (A, B, …), and an unticked figure takes no room.</p>
+<p>Clicking the <i>NatSAR</i> button or tab clears <i>Growth curve</i>;
+it can be selected again manually when needed.</p>
+
+<table>
+  <tr><th>Figure</th><th>What it shows</th></tr>
+  <tr><td>Decay curves</td><td>the counts of the record against the time of its
+      stimulation, the fitted decay behind them, and the signal and background
+      windows filled in their own colours</td></tr>
+  <tr><td>Growth curve</td><td><i>Lx/Tx</i> of every step against its dose, the
+      curve fitted through the points, and the natural signal carried across to
+      the equivalent dose</td></tr>
+  <tr><td>Test-dose sensitivity</td><td>the test response of every cycle,
+      <i>Tx/Tn</i> around 1 — a sensitivity that drifts is seen as it
+      drifts</td></tr>
+  <tr><td>IRSL + OSL</td><td>the infrared stimulation of one step against the OSL
+      measured behind it; disabled while the file runs one stimulation per
+      step. <b>Align initial points</b>, ticked by default, shifts the IR and
+      the OSL of a step by the run-up of their own record so that the two start
+      together at nought; cleared, every curve is drawn on the seconds the
+      reader wrote. <b>Log x</b> and <b>Log y</b> independently switch the time
+      and counts axes to logarithmic scales; the log time axis is labelled in
+      the seconds of the signal, exactly as in <i>Decay curves</i>, and the
+      run-up in front of the signal is left out of it</td></tr>
+  <tr><td>Abanico plot</td><td>the doses of the discs the aliquot table
+      accepted, as the fan, the precision axis and the density strip of
+      Galbraith &amp; Green (1990)</td></tr>
+  <tr><td>De comparison</td><td>the dose of every signal of the file, one point
+      per test condition — does the dose move with the condition?</td></tr>
+  <tr><td>Multi-signal DRC</td><td>the growth curve of every ticked condition in
+      one drawing, each with its own colour and marker, the natural signal of a
+      condition projected onto the dose axis on request</td></tr>
+</table>
+
+<p>Each figure has its own controls: line width, logarithmic time or count
+axes, axis ranges, and phase shine-down (one time-axis band per test condition,
+with the width of that condition's stimulation). A logarithmic time axis
+carries about five numbers — 0.1, 0.3, 1, 3, 10, 30 s — spread evenly over the
+figure, and the seconds between two of them are marked by the short ticks of a
+minor tick, so a reading that falls between two labels still has a mark to sit
+on; a decade that a couple of pixels hold is left unmarked. The growth-curve options can
+show equivalent-dose uncertainty at both intersections. <i>De comparison</i>
+selects the display mode (run CAM, one point per condition, or every disc
+coloured by number) and whether values are labelled. The <i>Conditions</i> list
+in <i>Multi-signal DRC</i> selects the displayed curves.</p>
+
+<p>Three figures are available for the complete file:</p>
+
+<figure>
+  <img src="user_guide_images/30_window_sar_multi_drc.png"
+       alt="The Multi-signal DRC of three IRSL temperatures">
+  <figcaption>Fig. 25 &nbsp;<i>Multi-signal DRC</i> of a sample measured at
+  110, 140 and 170 &deg;C: <b>A</b> the decay curves of the disc, the phase
+  shine-down banding the time axis by condition, <b>B</b> the growth curve of
+  every ticked condition in the colour of its band, each natural signal
+  projected onto its own dose.</figcaption>
+</figure>
+
+<figure>
+  <img src="user_guide_images/30b_De_comparison.png"
+       alt="The De comparison of three measurement conditions">
+  <figcaption>Fig. 26 &nbsp;<i>De comparison</i>: <b>A</b> the CAM of the discs
+  each condition accepted — 26.0 &plusmn; 0.8 s at 110 &deg;C, 30.5 &plusmn; 1.0 s at
+  140 &deg;C, 30.4 &plusmn; 1.1 s at 170 &deg;C — and <b>B</b> the growth curve of one
+  of those discs with its natural signal. The table under the figures carries
+  the dose of every disc and the CAM of every condition.</figcaption>
+</figure>
+
+<figure>
+  <img src="user_guide_images/30c_IRSL-OSL.png"
+       alt="The infrared and the blue stimulation of one step">
+  <figcaption>Fig. 27 &nbsp;<i>IRSL + OSL</i> of a double-SAR file: <b>A</b> the
+  two stimulations of one step, the natural, the test dose and a regeneration
+  point read one after the other, <b>B</b> the infrared and the blue signal of
+  the natural, each read from the start of its own stimulation. The infrared is
+  drawn in dark red, the OSL behind it in blue; <i>Step</i> chooses the step
+  that is drawn, <i>All steps</i> draws every one of them.</figcaption>
+</figure>
+
+<p><i>All figures</i> controls shared settings: axis-label, tick-label, and
+legend sizes. <i>Save figure…</i> exports the row as one plate, with panels
+1 mm apart and lettered, to the workspace <i>Figures</i> folder as PNG, SVG, or
+PDF. <i>Export width</i> is 150 mm by default (one printed column), and
+<i>Figure DPI</i> sets the raster resolution. The on-screen display is
+unchanged. In an SVG or a PDF every tick, every point and every error-bar cap
+is a path of its own, so the line width of a tick can be set in Illustrator or
+Inkscape like that of any other line of the drawing. <i>Grid</i> draws the grid
+of the figures of this page (the row opens cleared, so a figure is drawn clean
+until the grid is asked for; the Abanico plot keeps its own frame and has none)
+and <i>Grid width</i> sets how heavy its lines are. A legend carries no box and
+no fill: it is written straight on the drawing.</p>
+
+<h3>Single grains</h3>
+<p>A single-grain file contains one record per grain. In <code>SG</code>
+<i>Aliquot mode</i>, the page analyses one grain at a time: <i>Disc number</i>
+and <i>Grain number</i> select the grain, the disc image marks its hole, and the
+figures and tables show data for that grain only. A grain whose signal does not
+exceed its hole background fails the criteria; therefore, a single-grain file
+opens with <i>Reject a disc that misses a criterion</i> ticked.</p>
+
+<p><i>Analyze all grains</i> analyses every grain of every disc and writes one
+row per grain to <i>Sample data</i>.</p>
+
+<figure>
+  <img src="user_guide_images/33_SingleGrainAnalysis.png"
+       alt="One grain of a single-grain disc">
+  <figcaption>Fig. 28 &nbsp;One grain of disc 2: its decay curves (<b>A</b>), its
+  growth curve with the natural signal carried across (<b>B</b>), and the grains
+  of the disc in <i>Sample data</i> — the row of the grain on the screen in blue,
+  the rows a criterion marked in red. The line under the table gives the CAM of
+  the discs that were accepted.</figcaption>
+</figure>
+
+<p>The irradiator of a single-grain disc does not have the same intensity in
+every hole. Calibrate it grain by grain in <i>File &rarr; Source calibration</i>,
+on the <i>Single grain</i> tab (Fig. 29), using the time each standard-quartz
+grain requires to receive its known dose. LDAC then calculates the
+radiation-source strength for each hole and uses that strength for its grain.
+One disc belongs to <b>one instrument</b>: the <i>Instrument</i> list at the head
+of the tab picks the disc that is shown, <i>Add instrument…</i> gives another
+single-grain reader a disc of its own and <i>Remove</i> drops the one on the
+screen - a grain is read with the disc of the instrument its measurement file
+was run on. This laboratory's calibration file is <a href="examplesForm/ZJUL_SG_DoseRate.csv" download>ZJUL_SG_DoseRate.csv</a>, which records the
+standard-grain doses and calibration date; select <i>Load CSV…</i> to import
+it.</p>
+
+<figure>
+  <img class="narrow"
+       src="user_guide_images/32_SingleGrainSourceCalibration.png"
+       alt="The source strength of every hole of a single-grain disc">
+  <figcaption>Fig. 29 &nbsp;The calibration of one disc, hole by hole: the dose
+  of every grain of the standard and the strength it gives, the map of the disc
+  with the strength painted in the colour of each hole — the grain on the screen
+  ringed — and the mean, the standard deviation and the range of the disc under
+  the two pictures.</figcaption>
+</figure>
+
+<h2 id="preheat">9. PH-DR visualization</h2>
+
+<p>This page groups a run for <b>preheat-plateau</b> or <b>dose-recovery</b>
+analysis and displays the figures used to interpret the experiment.</p>
+
+<figure>
+  <img src="user_guide_images/22_window_ph_dose_recovery.png"
+       alt="PH-DR visualization">
+  <figcaption>Fig. 30 &nbsp;A dose-recovery measurement.</figcaption>
+</figure>
+
+<ul>
+  <li><b>Source of conditions:</b> Preheat temperatures and cutheats are read
+      directly from the measurement files, so they do not need to be entered
+      twice.</li>
+  <li><b>Left column:</b> Selects included records, associates cutheats with
+      preheats, and selects displayed discs.</li>
+  <li><b>Figures:</b> tick them under <i>Plot parameters</i> — <i>PH (D-T plot)</i>
+      (the <i>D</i><sub>e</sub> against the preheat temperature), <i>DRT plot</i>
+      (the dose-recovery ratio <i>D</i><sub>e</sub> / given dose), <i>DRT hist</i>
+      (the histogram of that ratio, unticked at the start) and <i>Recycl./Recup.</i>
+      (recycling ratio and recuperation), with the growth curve of the aliquot
+      below them.</li>
+</ul>
+
+<div class="figs">
+  <figure>
+    <img src="user_guide_images/23_window_ph_cutheats.png"
+         alt="Cutheats">
+    <figcaption>Fig. 31 &nbsp;The cutheat subsets.</figcaption>
+  </figure>
+  <figure>
+    <img src="user_guide_images/24_window_ph_sample_menu.png"
+         alt="Sample menu">
+    <figcaption>Fig. 32 &nbsp;The samples of the run.</figcaption>
+  </figure>
+</div>
+
+<p><b>Interpreting the result:</b> A plateau is a range of preheat temperatures
+over which <i>D</i><sub>e</sub> remains stable. Dose recovery is the ratio of
+measured to administered dose, reported with its uncertainty and aliquot
+overdispersion.</p>
+
+<h2 id="calculate">10. Dose rate and age</h2>
+
+<figure>
+  <img class="narrow" src="user_guide_images/05_panel_calc.png"
+       alt="Dose rate and age">
+  <figcaption>Fig. 33 &nbsp;The dose rate, the age and the age estimate.</figcaption>
+</figure>
+
+<ul>
+  <li>The panel lists every component — alpha, beta, gamma, cosmic, internal —
+      with the water and organic corrections already applied, and the total.</li>
+  <li><b>Cosmic</b> is read from the elevation, the depth and the density; a
+      <b>layer model</b> scales the gamma component by the layers around the
+      sample.</li>
+  <li><b>Age</b> = <i>D</i><sub>e</sub> / dose rate. The <b>datum</b>
+      correction shifts an age by a known offset (years CE) when it is
+      needed.</li>
+  <li>Ages are quoted in <i>ka</i> or <i>yr</i>, and the <i>Round</i> list beside
+      them sets the step the tables are written in: 0.01, 0.1 or 1 ka (10, 100
+      or 1000 years) with <i>ka</i> — 0.01 ka, 10 years, by default — and 5, 10
+      or 100 years with <i>yr</i>. The result panel above keeps every digit.</li>
+</ul>
+
+<h2 id="models">11. De statistics and figures</h2>
+
+<p>This page displays equivalent-dose statistics, figures, and the selected
+models.</p>
+
+<figure>
+  <img src="user_guide_images/07_window_de.png"
+       alt="The De Calculation page">
+  <figcaption>Fig. 34 &nbsp;The <i>De Calculation</i> page.</figcaption>
+</figure>
+
+<h3>Statistics</h3>
+<ul>
+  <li>COM and CAM; overdispersion by fixed-point iteration; profile
+      log-likelihood with its 95 % interval; weighted skewness; and the
+      χ² homogeneity test.</li>
+  <li><b>Normal</b> / <b>Log-Normal</b>: Log-Normal statistics log the doses, so
+      zero and negative values cannot be used; LDAC identifies the affected
+      discs. Normal statistics use doses unchanged and label each model as
+      <b>unlogged</b>: <code>CAM-ul</code>, <code>MAM-3ul</code>, or
+      <code>FMM-ul</code>.</li>
+  <li>Overdispersion always uses the fixed-point estimate. <i>Plot-Lik
+      (profile log-likelihood)</i> chooses which deviation is shown beside the
+      overdispersion — the 95 % interval of the profile, or 1/√(2·OD²·Σw²) — and
+      draws, in the sheet opened by the mark beside the CAM row, the profile
+      log-likelihood of the overdispersion beside the likelihood of the dose.
+      An overdispersion that rounds to 0 % is shown as <b>0</b>.</li>
+</ul>
+
+<h3>Figures</h3>
+<p>Six figures are available: <b>Radial plot</b>, <b>KDE/PDF</b>,
+<b>Abanico plot</b>, <b>Histogram</b>, <b>Recycling ratio</b>, and
+<b>Recuperation</b>. At most four are displayed at once. A new project opens
+with four side-by-side panels: <b>A</b> radial plot, <b>B</b> Abanico plot,
+<b>C</b> KDE/PDF, and <b>D</b> recycling ratio. The profile log-likelihood of
+the overdispersion is no longer one of these figures: it is the second panel of
+the sheet the mark beside the CAM row opens, beside the likelihood of the
+central dose, and <i>Plot-Lik</i> works the profile out.</p>
+
+<p>Figures can be exported as <b>PNG</b>, <b>SVG</b>, or <b>PDF</b> using the
+page's <i>Export width</i> (150 mm) and <i>Figure DPI</i> (400) settings. SVG
+and PDF preserve curves as vectors and labels as text. Every file is written
+<i>without a white background</i>: the drawing carries no page of its own, so a
+figure dropped on a slide or set in a coloured column shows the colour behind
+it. What is drawn on the figure — the wash of a histogram, the box behind a
+legend — is kept.</p>
+
+<h3>Rows the statistics use</h3>
+<p>Statistics use every row with <i>Use</i> selected and both a
+<i>D</i><sub>e</sub> and an uncertainty. Negative doses are allowed only for
+Normal statistics.</p>
+
+<h2 id="agemodels">12. Age models</h2>
+
+<figure>
+  <img src="user_guide_images/11_window_age_models.png"
+       alt="The Age Models page">
+  <figcaption>Fig. 35 &nbsp;The <i>Age Models</i> page.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Model</th><th>What it is</th></tr>
+  <tr><td><b>CAM</b></td><td>central age model; the overdispersion is estimated</td></tr>
+  <tr><td><b>COM</b></td><td>common age model; no overdispersion</td></tr>
+  <tr><td><b>ADM</b></td><td>average dose model; one sigma_m, no chain</td></tr>
+  <tr><td><b>IEU</b></td><td>internal–external consistency model (Smedley,
+      2015): the criterion <i>R</i> = α<sup>2</sup><sub>in</sub> /
+      α<sup>2</sup><sub>ex</sub> is read from the lowest doses upwards and
+      the weighted mean of the well-bleached group is the dose; the
+      overdispersion of the <i>MAM-3</i> row is added to the error of every
+      aliquot first</td></tr>
+  <tr><td><b>MAM-3</b>, <b>MAM-4</b></td><td>minimum age model, three or four
+      parameters, sampled by a Monte-Carlo chain</td></tr>
+  <tr><td><b>MAX-3</b>, <b>MAX-4</b></td><td>maximum age model, likewise</td></tr>
+  <tr><td><b>FMM</b></td><td>finite mixture model of component ages
+      (Galbraith &amp; Green, 1990): each component a normal distribution of
+      ln <i>D</i><sub>e</sub> (of <i>D</i><sub>e</sub> itself under Normal
+      statistics) with one spread σ<sub>b</sub> shared by them all, the
+      number of components chosen by the BIC</td></tr>
+</table>
+
+<p>The boxes are the <b>selection</b> of the sample: a ticked model is drawn in
+the figure and listed in the <i>Results</i> table, the <i>Full table</i> and
+the report; an unticked one appears nowhere. Ticking one also makes it the
+model the sample is <b>reported with</b>, and <i>Preferred model</i> picks
+another out of the ticked ones. In the <i>Full table</i> every ticked model
+gets an age column — a MAM carries *, a MAX or an FMM **, an ADM †, the CAM no
+mark at all.</p>
+
+<h3>Parameters</h3>
+<table>
+  <tr><th>Model</th><th>Defaults</th></tr>
+  <tr><td>MAM / MAX</td><td>8000 iterations, 500 burn-in, thinning 10; initial
+      parameters worked out of the data unless given</td></tr>
+  <tr><td>MAM-3</td><td>σ<sub>b</sub> = 0.11 ± 0.04</td></tr>
+  <tr><td>ADM</td><td>σ<sub>m</sub> = 0.10 ± 0.02, 5000 resamples, 95 %
+      interval</td></tr>
+  <tr><td>FMM</td><td>σ<sub>b</sub> = 0.11 while <i>Auto</i> rules the number
+      of components; K = 1 … 6 fitted and the BIC chooses</td></tr>
+  <tr><td>Monte-Carlo</td><td>5000 repeats; <i>Random seed</i> makes a run
+      repeatable</td></tr>
+</table>
+
+<p>σ<sub>b</sub> and σ<sub>m</sub> are typed in <b>per cent</b> (<code>11</code>
+stands for 0.11). γ and μ are log-dose parameters and do not follow the dose
+unit; <i>D</i><sub>e</sub> does. A MAM-4 that comes out with γ above μ is
+written in red with a tooltip: the data then carry a single component, and the
+three-parameter model is the one to quote. A MAX-4 is never marked.</p>
+
+<h2 id="fading">13. Fading and the KF-De correction</h2>
+
+<figure>
+  <img class="narrow" src="user_guide_images/12_window_fading.png"
+       alt="Fading correction">
+  <figcaption>Fig. 36 &nbsp;The <i>g</i>-value of a feldspar.</figcaption>
+</figure>
+
+<p>The <b>Fading Correction</b> page measures the anomalous fading of a
+feldspar: the <i>g</i>-value in %/decade, with the two measurement times and
+the aliquots it was worked out from, and the corrected age of the sample
+following Huntley &amp; Lamothe (2001), with the <i>g</i>-value of the sample
+referred to two days.</p>
+
+<p>On the Summary page the <b>Optional KF-De correction</b> block applies the
+correction to the <b>result of an age model</b>: the <i>Residual subtraction</i>
+row holds the residual dose in Gy and its error, that dose is taken off the De
+the model answers (the errors added in quadrature) before the De is read as an
+age, and the age it gives is then corrected for the fading with the
+<i>g-value (2 d)</i> row. Neither step is put on the discs: the age models, the
+De tables and the figures work on the doses as they were measured, and the
+corrected age stands in a column of its own beside the age as measured.</p>
+
+<h2 id="fastratio">14. Fast ratio and component fitting</h2>
+
+<figure>
+  <img src="user_guide_images/27_window_fast_ratio.png"
+       alt="Fast ratio and components">
+  <figcaption>Fig. 37 &nbsp;The fast ratio and the components of one curve.</figcaption>
+</figure>
+
+<p>The page reads <b>one</b> record of a measurement file and gives two
+readings of it:</p>
+<ul>
+  <li><b>Fast ratio</b> — the ratio of the fast to the medium and slow component
+      in two windows of the decay curve (Durcan &amp; Duller 2011). The lamp
+      power is taken from the calibration of the reader of that file; the blue
+      LED is 56 mW/cm² at 100 %, the IR and green powers are typed after the
+      measurement.</li>
+  <li><b>Component fit</b> — the curve is decomposed into its components, and
+      the parameters of each are listed.</li>
+</ul>
+
+<div class="figs">
+  <figure>
+    <img src="user_guide_images/28_panel_fr_decomposition.png"
+         alt="Component decomposition">
+    <figcaption>Fig. 38 &nbsp;The decomposition.</figcaption>
+  </figure>
+  <figure>
+    <img src="user_guide_images/29_table_fr_records.png"
+         alt="The record table">
+    <figcaption>Fig. 39 &nbsp;The records of the file.</figcaption>
+  </figure>
+</div>
+
+<p>The record table lists the records of the file with their windows and
+ratios; the file that was open and the record that stood in it are kept with the
+project.</p>
+
+<p>Under <i>Plot parameters</i> each of the three figures carries its own scales
+and ranges, the shared <i>Grid</i> box draws the grid of all three of them (or
+takes it away; it opens cleared) and sets the width of its lines, and <i>Fig. text (pt)</i> sets
+the three sizes of the text.</p>
+
+<h2 id="report">15. Report and export</h2>
+
+<p><i>Export Report</i> creates a PDF laboratory report containing the sample
+and dose-rate information, equivalent dose, age, age models (Table 5), and the
+complete parameter table (Table 6). Table 6 reproduces the window's
+<i>Full table</i> column by column. Each selected model has its own column, and
+the age from the reporting model is bold. Download the demo report for
+comparison: <a href="examplesForm/ZJU23105Q%20(63-100)%20Report_LDAC(v2.0.1).pdf" download>ZJU23105Q (63-100) Report_LDAC(v2.0.1).pdf</a>.</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/13_report_page1.png"
+       alt="The first page of the report">
+  <figcaption>Fig. 40 &nbsp;The report.</figcaption>
+</figure>
+
+<ul>
+  <li><b>Report figures</b> are the figures shown on the SAR page, arranged as
+      one lettered plate. LDAC also saves a sample's figures in
+      <code>Figures/</code> beside the project and uses
+      <code>Growth curves.png</code> as the representative growth curve.</li>
+  <li><b>Table of a folder…</b> exports the results of multiple projects to one
+      table.</li>
+  <li><b>Export results</b> exports the sample tables as an Excel workbook.</li>
+</ul>
+
+<h2 id="settings">16. Preferences and criteria</h2>
+
+<figure>
+  <img class="narrow" src="user_guide_images/14_dialog_preferences.png"
+       alt="Preferences">
+  <figcaption>Fig. 41 &nbsp;<i>Preferences</i>.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Analyst</td><td>the name the report is signed with</td></tr>
+  <tr><td>Processes</td><td>processes a parallel calculation may use; ticked
+      <i>auto</i> is half of the threads of the machine</td></tr>
+  <tr><td>Interface scale</td><td>0.60 – 2.00 (default 1.00), on top of the
+      scaling of the system</td></tr>
+  <tr><td>Figure text</td><td>how much larger the words, lines and dots of a
+      figure stand on the screen than in the file: 1.00 – 2.00 (default
+      1.25)</td></tr>
+  <tr><td>Set workspace</td><td>the folder the file dialogs start in; it follows
+      the project that is opened</td></tr>
+</table>
+
+<h3>Accept Criteria</h3>
+
+<figure>
+  <img class="narrow" src="user_guide_images/15_dialog_criteria.png"
+       alt="Accept criteria">
+  <figcaption>Fig. 42 &nbsp;<i>Accept criteria</i>.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Criterion</th><th>Default</th></tr>
+  <tr><td>Recycling ratio</td><td>0.90 – 1.10</td></tr>
+  <tr><td>IR depletion</td><td>≥ 0.80</td></tr>
+  <tr><td>Recuperation</td><td>≤ 5.00 % of N</td></tr>
+  <tr><td>Fast ratio</td><td>≥ 15 %</td></tr>
+  <tr><td>De error</td><td>≤ 10 %</td></tr>
+  <tr><td>De</td><td>≥ 0 Gy</td></tr>
+</table>
+
+<p>Every criterion starts switched <b>on</b> and has a switch of its own. They
+<b>mark</b> a disc — the cell is painted and the tooltip names the limit — and
+never reject it; the <i>Use</i> box of the table stays your decision.</p>
+
+<h3>Source Calibration</h3>
+<p><i>File &rarr; Source Calibration</i> holds the readers, their source
+strength and <i>System ID</i>, the half-life and the isotope of the irradiator,
+and the name of the laboratory — which is printed on the report and written
+into the name of the report file. The table is read and written as CSV
+(<i>Load CSV…</i>, <i>Save CSV…</i>), one reader per row.
+The tab <i>Single grain</i> of the same dialog holds the
+calibration of the disc of <b>each</b> single-grain instrument, hole by hole
+(chapter 8, Fig. 29): the <i>Instrument</i> list picks the disc that is shown,
+<i>Add instrument…</i> gives another reader a disc of its own and <i>Remove</i>
+drops the one on the screen.</p>
+
+<h3>Restore Factory Settings</h3>
+<p><i>File &rarr; Restore Factory Settings</i> deletes
+<code>localconfig.json</code> and puts back what
+<code>ldacpy/parameters/factory_settings.json</code> carries. A project that is
+open keeps its own criteria, readers and laboratory name until it is saved
+again.</p>
+
+<h2 id="ai">17. AI assistant</h2>
+
+<div class="figs" style="align-items:flex-start">
+  <figure style="flex:1 1 200px">
+    <img src="user_guide_images/43a_ai_settings_en.png" alt="AI settings">
+    <figcaption>Fig. 43 &nbsp;<i>AI settings…</i>: the switch, the service,
+    the key and the options.</figcaption>
+  </figure>
+  <figure style="flex:1 1 200px">
+    <img src="user_guide_images/43b_ai_chat_sample_en.png"
+         alt="The assistant answers about the merits of LDAC">
+    <figcaption>Fig. 44 &nbsp;Asking about the merits of LDAC: the answer is
+    taken from chapter 1 of this guide, point by point.</figcaption>
+  </figure>
+  <figure style="flex:1 1 200px">
+    <img src="user_guide_images/43c_ai_chat_manual_en.png"
+         alt="The assistant answers about the statistical basis of the MAM">
+    <figcaption>Fig. 45 &nbsp;Asking about the statistical basis of the MAM:
+    the answer is taken from the program's notes (Liang &amp; Forman, 2019)
+    and prints the equations.</figcaption>
+  </figure>
+</div>
+
+<p>The <i>AI Assistant</i> button on the toolbar — or
+<span class="kbd">Ctrl+Shift+A</span> — opens an independent chat window,
+<b>Lumi</b>, beside the right edge of the main window, and the program stays
+usable while it stands there. It reads the project that is open — the numbers
+on the sample, dose-rate, statistics and age pages — answers questions about
+the sample and suggests the next steps; it also answers questions about the
+program (it searches this guide) and about luminescence dating itself, where a
+built-in library of the published papers gives the answer with its full
+references.</p>
+
+<p>Before the first question press <i>AI settings…</i> at the top right, tick
+<i>Enable the AI assistant</i>, choose the service in the <i>Provider</i> drop-down (DeepSeek, Qwen
+(DashScope), Kimi, GLM, ERNIE (Qianfan), Hunyuan, Spark, MiniMax,
+StepFun, SiliconFlow, OpenAI, Anthropic Claude, Google Gemini, xAI
+Grok, Mistral, Groq, OpenRouter and a local Ollama - its address and
+model are filled in at once and both may still be edited; <i>Custom /
+自定义</i> keeps any OpenAI-compatible address, default
+<code>https://api.deepseek.com</code>), type the API key (it may also
+stand in the environment variable <code>LDAC_AI_API_KEY</code> or in
+that of the service, e.g. <code>DEEPSEEK_API_KEY</code>,
+<code>OPENAI_API_KEY</code>), then <i>Save</i>.
+<b>While the switch is off nothing is read and nothing is sent anywhere.</b>
+Once it is on, every question sends the conversation and a <b>summary</b> of
+the open sample; the table of the aliquots is sent only when <i>Send the
+aliquot table</i> is ticked as well.</p>
+
+<table>
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Enable the AI assistant</td><td>the master switch; while it is off
+      nothing is read and nothing sent</td></tr>
+  <tr><td>Record procedure…</td><td>records the steps and key parameters of a
+      standard sample — the settings of the SAR page, the sample and dose-rate
+      information filled in on the Summary page, and the tables the two
+      <i>Auto fill</i> buttons read — so the next sample can be dated the same
+      way; while recording the button reads <i>■ Stop recording (N)</i> and a
+      click asks for the name of the record</td></tr>
+  <tr><td>Text size</td><td>the size of the words of the conversation (8–24
+      pt), kept with the settings</td></tr>
+  <tr><td>Send / Stop / Clear</td><td>send (Enter does the same), stop the
+      answer in progress, empty the conversation</td></tr>
+  <tr><td>AI settings…</td><td>the switch, the service (<i>Provider</i>,
+      <i>Endpoint</i>, <i>Model</i>), the API key, the timeout and the language
+      of the answer; and three options: <i>Send the aliquot table</i> (allows
+      every <i>D</i><sub>e</sub> and its error to be sent), <i>Let the assistant
+      run the program</i> (allows the actions <i>Analyze all aliquots</i>,
+      <i>Transfer data</i>, <i>Run analysis</i>, <i>Save</i>, applying the
+      parameters of a recorded procedure, the two <i>Auto fill</i> buttons and
+      <i>Info Check</i>; it asks before each of them) and <i>Allow all</i>
+      (runs every step without asking)</td></tr>
+</table>
+
+<p>The numbered steps of an answer are drawn as badges, and what looks
+suspicious or was left blank is marked in <b>red</b>. An answer is a guide, not
+a result: the numbers the program itself calculates are the ones to quote.</p>
+
+<h2 id="appendix">Appendix</h2>
+
+<h3>Workflow of one sample</h3>
+<p>Follow this sequence for one sample. Each step identifies the chapter with
+the full instructions.</p>
+<ol>
+  <li><b>The measurement</b> — <i>File &rarr; Open</i> a <code>.binx</code> file of
+      the reader (or drop it on the window). LDAC loads it in the <i>SAR / BINX
+      analysis</i> page. Set the signal, integration window, and decay and
+      growth models; select <i>Analyze all aliquots</i> (or <i>Analyze all
+      grains</i>) — the results first land in the <i>Sample data</i> table of
+      this page — then select <i>Transfer data</i>. This writes each disc's
+      <i>D</i><sub>e</sub>, uncertainty, recycling ratio, IR depletion and
+      recuperation into the aliquot table of <i>Summary</i>, and fills the Lab
+      ID, grain size and reader of <i>Summary</i> from the file where they are
+      still empty (chapter 8).<br>
+      Ready to try: <a href="examplesForm/ZJU23105%20(63-100)%20(1-8)_dSAR_Fermi.binx" download>ZJU23105 (63-100)
+      (1-8)_dSAR_Fermi.binx</a>, the measurement of the demo.</li>
+  <li><b>The sample</b> — identity, coordinates, elevation, depth, sediment type,
+      mineral, grain size and the etching of the separate (chapter 4).</li>
+  <li><b>The dose-rate inputs</b> — U, Th, K (typed, read from a table by
+      <i>Auto fill elements</i>, or taken from a <i>γ spectrometry</i>), water
+      content, radon loss, a-value, bulk density, and the age estimate the
+      cosmic dose rate is read with (chapter 5).</li>
+  <li><b>The dose rate</b> — conversion factors, the three attenuations, the
+      layer model where the sample is buried in layers; the page answers the
+      dose rate and its components (chapter 5).</li>
+  <li><b>The sequence</b> — protocol, irradiation times and steps; <i>Info
+      Check</i> fills them from the <code>.SEQ</code> / <code>.sec</code> file
+      beside the measurement (chapter 6).</li>
+    <li><b>The aliquot table</b> — read the marks of the criteria, decide
+      <i>Use</i> for every disc, and add the doses of a foreign table when the
+      sample comes with one (chapter 7).</li>
+  <li><b>D<sub>e</sub> and the age</b> — the distribution and the statistics of
+      <i>De Calculation</i> (chapter 11), the dose rate and the age beside them
+      (chapter 10), the age models that are ticked and run (chapter 12).</li>
+  <li><b>A feldspar</b> — the <i>g</i>-value of the fading measurement and the
+      KF-D<sub>e</sub> correction (chapter 13); the fast ratio and the component
+      fit describe the signal itself (chapter 14).</li>
+  <li><b>The report</b> — <i>Export Report</i> for the PDF of the sample,
+      <i>Export results</i> for the Excel tables, <i>Save</i> for the project
+      (chapter 15).</li>
+</ol>
+
+<h3>Shortcuts</h3>
+<table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td><span class="kbd">F5</span></td><td>Run the analysis</td></tr>
+  <tr><td><span class="kbd">Ctrl+S</span> / <span class="kbd">Ctrl+Shift+S</span></td><td>Save / Save As</td></tr>
+  <tr><td><span class="kbd">Ctrl+O</span> / <span class="kbd">Ctrl+N</span> / <span class="kbd">Ctrl+I</span></td><td>Open / New / Import a workbook</td></tr>
+  <tr><td><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Shift+Z</span></td><td>Undo / Redo</td></tr>
+  <tr><td><span class="kbd">F11</span> / <span class="kbd">Esc</span></td><td>Full screen / leave it</td></tr>
+  <tr><td><span class="kbd">F1</span></td><td>Open this guide</td></tr>
+  <tr><td><span class="kbd">Ctrl+Shift+A</span></td><td>Open the AI assistant</td></tr>
+</table>
+
+<h3>Files and folders</h3>
+<table>
+  <tr><th>Path</th><th>What is in it</th></tr>
+  <tr><td><code>_internal/</code></td><td>the program and everything it reads
+      (in the macOS app all of it is inside <code>LDAC.app</code>)</td></tr>
+  <tr><td><code>extras/</code></td><td>the helper files of a portable copy:
+      the association files, <code>install menu entry.sh</code>, <code>Register
+      with the Finder.command</code> and <code>Smoke test.bat</code></td></tr>
+  <tr><td><code>_internal/examples/</code></td><td><code>Demodata_LDAC</code>
+      and <code>Demodata_Fading</code></td></tr>
+  <tr><td><code>_internal/ldacpy/parameters/</code></td><td>the sixteen
+      parameter tables (conversion factors, attenuation coefficients …) and
+      <code>factory_settings.json</code></td></tr>
+  <tr><td><code>_internal/docs/</code></td><td>this guide, in English and in
+      Chinese</td></tr>
+  <tr><td><code>localconfig.json</code></td><td>your own settings, written by
+      the dialogs</td></tr>
+</table>
+
+<h3>Messages</h3>
+<table>
+  <tr><th>Message</th><th>Cause and what to do</th></tr>
+  <tr><td>“No valid equivalent-dose data”</td><td>at least two discs need both a
+      <i>D</i><sub>e</sub> and an error</td></tr>
+  <tr><td>“Log-Normal statistics cannot be used”</td><td>a dose that takes part
+      is zero or negative; the message lists the discs — switch to
+      <b>Normal</b></td></tr>
+  <tr><td>“Illegal initial parameters”</td><td>γ has to lie between the smallest
+      and the largest <i>D</i><sub>e</sub>, and σ must be positive</td></tr>
+  <tr><td>“An irradiation date is required”</td><td>the reader needs a
+      calibration date and the sample an irradiation date</td></tr>
+  <tr><td>A button went gray after an edit</td><td>the result is out of date;
+      press <span class="kbd">F5</span></td></tr>
+  <tr><td>The dose rate is zero</td><td>check the grain size, the depth and the
+      concentrations</td></tr>
+  <tr><td>A double-clicked <code>.binx</code> does not open LDAC</td>
+      <td>run <i>File &rarr; Associate .binx</i> and finish the choice in the
+      <i>Open with</i> box</td></tr>
+</table>
+
+<h3>Key references</h3>
+<ul>
+  <li><b><span style="color:#c00000">Liang, P. &amp; Forman, S.L. (2019). LDAC: An Excel-based program for luminescence equivalent dose and burial age calculations. <i>Ancient TL</i> <b>37</b>(2), 21–40. doi:10.26034/la.atl.2019.536</span></b></li>
+  <li>Aitken, M.J. (1985). <i>Thermoluminescence Dating</i>. Academic Press, London.</li>
+  <li>Duller, G.A.T. (2007). Assessing the error on equivalent dose estimates derived from single aliquot regenerative dose measurements. <i>Ancient TL</i> <b>25</b>(1), 15–24.</li>
+  <li>Durcan, J.A., King, G.E. &amp; Duller, G.A.T. (2015). DRAC: Dose Rate and Age Calculator for trapped charge dating. <i>Quaternary Geochronology</i> <b>28</b>, 54–61.</li>
+  <li>Galbraith, R.F. &amp; Green, P.F. (1990). Estimating the component ages in a finite mixture. <i>Nuclear Tracks and Radiation Measurements</i> <b>17</b>(3), 197–206.</li>
+  <li>Galbraith, R.F. &amp; Roberts, R.G. (2012). Statistical aspects of equivalent dose and error calculation and display in OSL dating: An overview and some recommendations. <i>Quaternary Geochronology</i> <b>11</b>, 1–27.</li>
+  <li>Prescott, J.R. &amp; Hutton, J.T. (1994). Cosmic ray contributions to dose rates for luminescence and ESR dating: Large depths and long-term time variations. <i>Radiation Measurements</i> <b>23</b>(2–3), 497–500. doi:10.1016/1350-4487(94)90086-8</li>
+</ul>
+
+<h3 id="training-video">Quick-start video</h3>
+<p>This 5 min video runs through a complete age calculation on a real
+sample: opening a <code>.binx</code> file, reading and fitting the discs,
+filling in the sample information and the dose-rate parameters, the
+equivalent-dose statistics, the age calculation and the exported PDF report.
+The narration is in English, with Chinese and English subtitles burned in.</p>
+<figure>
+  <video controls preload="metadata" playsinline poster="user_guide_images/training_video_poster.jpg"
+         style="width:100%;border:1px solid var(--line);border-radius:6px;background:#000">
+    <source src="user_guide_images/LDAC_Training%20video_EN.mp4" type="video/mp4">
+    Your browser cannot play HTML5 video &mdash;
+    <a href="user_guide_images/LDAC_Training%20video_EN.mp4">download the video</a> instead.
+  </video>
+  <figcaption>Fig. 46 &nbsp;LDAC 2.0.1 quick-start video (English narration,
+  Chinese and English subtitles)</figcaption>
+</figure>
+
+<footer>LDAC (v2.0.1) — Luminescence Dose and Age Calculator.
+Luminescence Dating Laboratory, Zhejiang University.
+<span id="visit-stats" hidden>&nbsp;&nbsp;·&nbsp;Page views <span id="busuanzi_page_pv">0</span> · Site visits <span id="busuanzi_site_pv">0</span></span></footer>
+
+<hr>
+<p style="color:#57606a;font-size:9pt">
+<b>About this document:</b> this guide was generated automatically with <b>DeepSeek V4 Flash</b> at the developer's
+request, then reviewed and verified item by item by the developer (every screenshot is a real output of the
+running software). Some wording may read as machine-written or be less precise in its usage; as this does not
+affect the use or the understanding of the software, it was not polished sentence by sentence.
+<b>The author takes responsibility for the contents of this document.</b>
+Should anything here disagree with the actual behaviour of the software, the software prevails - please contact
+the author so the guide can be corrected.
+</p>
+
+<p style="color:#57606a;font-size:9pt">&copy; 2026 <a href="https://person.zju.edu.cn/en/pliang"
+target="_blank" rel="noopener">Peng Liang</a>, Luminescence Dating Laboratory, Zhejiang University.
+All rights reserved.</p>
+
+</main>
+
+<script>
+/* Visit counter (busuanzi.cc).  The count is shown only when the service answers
+   with numbers: localhost, IP hosts and host names longer than 22 characters are
+   refused by the service, and a page opened from disk (file:) is not sent at all -
+   in those cases the strip simply stays hidden. */
+(function () {
+  var strip = document.getElementById("visit-stats");
+  if (!strip || !window.fetch || !/^https?:$/.test(location.protocol)) return;
+  var url = location.href.replace(/#.*$/, "");   // one count per page, not per anchor
+  fetch("https://cdn.busuanzi.cc/api.php", {
+    method: "POST",
+    body: JSON.stringify({ url: url, referrer: document.referrer })
+  }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var page = d && Number(d.busuanzi_page_pv);
+      var site = d && Number(d.busuanzi_site_pv);
+      if (!(page >= 0) || !(site >= 0)) return;
+      document.getElementById("busuanzi_page_pv").textContent = page;
+      document.getElementById("busuanzi_site_pv").textContent = site;
+      strip.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
+
+<!-- Umami Cloud analytics: page views and the promo film events below.
+     The tracker is only loaded on an http(s) site (never from a file: copy or
+     from localhost), and data-domains keeps every other host out of the
+     statistics.  Add any further public host name to the data-domains list if
+     the guide is served from another domain. -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (!/^https?:$/.test(location.protocol)) return;
+  if (h === "localhost" || h === "127.0.0.1" || h === "[::1]") return;
+  var s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://cloud.umami.is/script.js";
+  s.setAttribute("data-website-id", "8bdb0751-a04b-4954-808d-e6164e0a0de2");
+  s.setAttribute("data-domains", "osl-ldac.gicp.fun,osl-ldac.netlify.app");
+  document.head.appendChild(s);
+
+  /* promo_play: once per page view when the film starts;
+     promo_end : once per page view when the film is watched to the end. */
+  var v = document.querySelector("#promo video");
+  if (!v) return;
+  var started = false, ended = false;
+  function send(name) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") window.umami.track(name);
+    } catch (e) {}
+  }
+  v.addEventListener("play", function () {
+    if (started) return;
+    started = true;
+    send("promo_play");
+  });
+  v.addEventListener("ended", function () {
+    if (ended) return;
+    ended = true;
+    send("promo_end");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LDAC (v2.0.1) 用户手册 — 释光测年等效剂量及埋藏年龄一体化计算平台</title>
+<style>
+  :root { --navy:#1f4e79; --blue:#2e75b6; --gray:#595959; --bg:#f7f9fb;
+          --line:#dce6f1; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+         margin:0; padding:0; color:#222; line-height:1.7; }
+  header { background: var(--navy); color:#fff; padding: 20px 32px; }
+  header h1 { margin:0 0 4px; font-size: 25px; }
+  header p  { margin:0; opacity:.9; font-size: 14px; }
+  header p.slogan { margin:6px 0 0; font-size:13.5px; font-style:italic;
+                    opacity:.85; }
+  header a.lang { position:absolute; top:22px; right:32px; color:#fff;
+                  background:rgba(255,255,255,.14); border:1px solid
+                  rgba(255,255,255,.45); border-radius:16px; padding:3px 14px;
+                  font-size:13px; text-decoration:none; }
+  header a.lang:hover { background:rgba(255,255,255,.28); }
+  header p.stamp { position:absolute; top:58px; right:32px; margin:0;
+                   text-align:right; font-size:11.5px; line-height:1.5;
+                   opacity:.72; }
+  main { max-width:1080px; margin:0 auto; padding: 22px 32px 60px; }
+  .hero { background:#fff; border:1px solid var(--line); border-radius:8px;
+          padding:14px 24px; margin:0 0 18px; }
+  .hero img { width:560px; max-width:100%; display:block; }
+  h2 { color:var(--navy); border-bottom:2px solid var(--line);
+       padding-bottom:4px; margin-top:34px; font-size:20px; }
+  h3 { color:var(--blue); margin-top:22px; font-size:16px; }
+  code { background:#eef3f8; padding:1px 5px; border-radius:3px;
+         font-family:"Cascadia Mono", Consolas, monospace; font-size:12.5px;
+         color:#123; }
+  pre { background:#0b3d66; color:#e8f0fe; padding:12px 14px; border-radius:6px;
+        overflow-x:auto; font-size:12.5px; line-height:1.5; }
+  pre code { background:none !important; color:inherit; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 16px;
+          font-size:13.5px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:7px 9px;
+       font-weight:600; }
+  td { border-bottom:1px solid var(--line); padding:6px 9px;
+       vertical-align:top; }
+  tr:nth-child(even) td { background:var(--bg); }
+  figure { margin:18px 0 22px; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:6px;
+               background:#fff; }
+  figure img.narrow { width:auto; max-width:100%; }
+  figcaption { color:var(--gray); font-size:13px; margin-top:7px; }
+  .note { background:#fff8e1; border-left:4px solid #f5b400; padding:10px 14px;
+          margin:14px 0; border-radius:0 4px 4px 0; font-size:13.5px; }
+  .ok { background:#eaf5ea; border-left:4px solid #4a9d4a; padding:10px 14px;
+        margin:14px 0; border-radius:0 4px 4px 0; font-size:13.5px; }
+  .figs { display:flex; gap:14px; flex-wrap:wrap; }
+  .figs figure { flex:1 1 300px; margin:0; }
+  nav.toc { background:var(--bg); border:1px solid var(--line);
+            border-radius:6px; padding:14px 22px; margin:18px 0;
+            column-count:2; }
+  nav.toc a { color:var(--navy); text-decoration:none; display:block;
+              padding:2px 0; font-size:13.5px; }
+  nav.toc a:hover { text-decoration:underline; }
+  .kbd { border:1px solid #bbb; border-bottom-width:2px; border-radius:4px;
+         padding:0 5px; background:#f4f4f4; font-size:12px; }
+  img.mark { width:18px; height:18px; vertical-align:-4px;
+             margin:0 2px; border:0; background:none; }
+  footer { border-top:1px solid var(--line); margin-top:40px; padding-top:14px;
+           color:var(--gray); font-size:12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LDAC — 释光测年等效剂量及埋藏年龄一体化计算平台</h1>
+  <p>LDAC v2.0.1 &nbsp;·&nbsp; 用户手册（中文）</p>
+  <p class="slogan">工欲善其事，必先利其器 —《论语·卫灵公》</p>
+  <a class="lang" href="user_guide_en.html">English &rarr;</a>
+  <p class="stamp">本手册更新于 2026-12-25<br>
+     LDAC v2.0.1 构建于 2026-12-24</p>
+</header>
+
+<main>
+
+<div class="hero">
+  <img src="user_guide_images/ldac_logo.png" alt="LDAC — 释光测年等效剂量及埋藏年龄一体化计算平台">
+</div>
+
+<div class="ok"><b>本手册所有插图都来自程序自带的演示工程。</b>选
+<i>File &rarr; Load Demo</i> 后按 <span class="kbd">F5</span> 即可对照：
+样品 ZJU23105（石英，63–100 µm，32 个测片）得 CAM 93.33 ± 3.27 Gy、
+剂量率 3.20 Gy/ka、年龄 29.13 ± 1.8 ka。
+工程文件为 <a href="examplesForm/ZJU23105Q%20(63-100)%20Fermi_LDAC%20(v2.0.1).ldac" download>ZJU23105Q (63-100) Fermi_LDAC (v2.0.1).ldac</a>。</div>
+
+<nav class="toc">
+  <a href="#start">1. 软件简介</a>
+  <a href="#promo">介绍短片</a>
+  <a href="#download">2. 下载与安装</a>
+  <a href="#window">3. 窗口与工程</a>
+  <a href="#sample">4. 样品信息</a>
+  <a href="#dose">5. 剂量率信息</a>
+  <a href="#sequence">6. 测量序列与预处理</a>
+  <a href="#aliquots">7. 测片数据表</a>
+  <a href="#sar">8. SAR / BINX 分析</a>
+  <a href="#preheat">9. PH-DR visualization</a>
+  <a href="#calculate">10. 剂量率与年龄</a>
+  <a href="#models">11. 等效剂量统计与图形</a>
+  <a href="#agemodels">12. 年龄模型</a>
+  <a href="#fading">13. 异常衰减与 KF-De 校正</a>
+  <a href="#fastratio">14. Fast ratio 与组分分解</a>
+  <a href="#report">15. 报告与导出</a>
+  <a href="#settings">16. 偏好设置与测片接受标准</a>
+  <a href="#ai">17. AI 助手</a>
+  <a href="#appendix">附录</a>
+  <a href="#training-video">快速入门视频</a>
+</nav>
+
+<h2 id="start">1. 软件简介</h2>
+
+<p><a href="https://osl-ldac.gicp.fun/" target="_blank" rel="noopener"><b>释光等效剂量与埋藏年龄计算软件（LDAC v2.0.1）</b></a>是一套面向释光等效剂量（<i>D</i><sub>e</sub>）与埋藏年龄计算的综合软件，在原有基于 Excel/VBA 的 LDAC v1.3（Liang &amp; Forman, 2019）基础上彻底重写。它针对等效剂量、剂量率、埋藏年龄及其不确定度求解中的关键统计问题给出完整方案，为整个释光测年流程提供高效、准确、可靠的工具。</p>
+
+<p style="color:#7030a0;font-style:italic;margin-bottom:2px">了解 LDAC，从下面的这段 2 分 10 秒的介绍短片开始……</p>
+<figure id="promo" style="margin-top:4px">
+  <video controls preload="metadata" playsinline poster="user_guide_images/promo_video_poster.jpg"
+         style="width:100%;border:1px solid var(--line);border-radius:6px;background:#000">
+    <source src="user_guide_images/LDAC_Promo_v2.0.1_EN_VO.mp4" type="video/mp4">
+    您的浏览器不支持 HTML5 视频播放，请<a href="user_guide_images/LDAC_Promo_v2.0.1_EN_VO.mp4">下载视频观看</a>。
+  </video>
+  <figcaption>LDAC v2.0.1 介绍短片（2 分 10 秒，英文配音，中英双语字幕），该短片由 deepseek v4.1 flash 根据 LDAC 内容制作。</figcaption>
+</figure>
+
+<p>软件把原始测量数据分析、生长曲线拟合、等效剂量求解、统计评估、不同年龄模型下的等效剂量计算、环境剂量率校正、埋藏年龄估算以及不确定度传播整合于同一平台。</p>
+
+<p>在继承 LDAC v1.0&ndash;v1.3 优点的基础上，LDAC v2.0.1 不仅是计算工具，也是一套完整的数据管理系统：用户可以录入、维护、存储、更新和检索一个测年项目的全部原始数据，使分析结果在多年之后仍可追溯、可重复。数据只需录入一次即可在全流程中使用，最大限度降低了在不同平台之间转抄数据所引入的错误。此外，软件可直接依据数据与计算结果生成实验室测量报告，确保报告数值与分析结果一致。</p>
+
+<p>LDAC v1.0 自 2020 年 1 月发布以来，已被国内外十余家释光测年实验室用作标准计算工具。<b>LDAC v2.0.1 是一次重大升级：在原有版本基础上彻底重写，并引入了大量新功能。</b>其中剂量率计算过程更为透明，每一步都可查看、追溯并独立核验。</p>
+<figure>
+  <img src="user_guide_images/01_workflow.png"
+       alt="一个样品从仪器文件到年龄报告">
+  <figcaption>图 1 &nbsp;一个样品的全过程：读取仪器文件并分析测片 → 填写样品与剂量率
+  → 剂量传入测片表 → 统计与年龄模型 → 生成报告。全部步骤均在同一程序中完成，
+  并保存在同一工程文件内。每一格均标明对应页面；完整流程见附录。</figcaption>
+</figure>
+
+<h3>相对 LDAC v1.3 新增</h3>
+<table>
+  <tr><th>v2.0.1 新增</th><th>对分析意味着什么</th></tr>
+  <tr><td>界面重写</td><td>按分析步骤组织页面，不再依赖多张工作表；推荐操作顺序见附录。</td></tr>
+  <tr><td>BINX 分析</td><td>直接读取仪器的 <code>.binx</code> 文件，<b>无需预先筛选数据</b>。
+      程序逐片识别并拟合自然信号与生长曲线。提供九种剂量响应模型，包括线性与多项式
+      模型、饱和指数模型、Guralnik et al. (2015) 的一般级动力学模型，以及
+      Kitis et al. (2025) 的 OTOR 和 TTOR 模型；分析流程可从仪器文件延伸至年龄报告。</td></tr>
+  <tr><td>异常衰减校正与 ADM</td><td>长石的 <i>g</i> 值与 KF-D<sub>e</sub> 校正（第 13 章）；
+      CAM、MAM、MAX、FMM 之外新增平均剂量模型（第 12 章）</td></tr>
+  <tr><td>γ 能谱输入</td><td>可直接填入五个核素的活度——<sup>238</sup>U、
+      <sup>226</sup>Ra、<sup>210</sup>Pb、<sup>232</sup>Th、<sup>40</sup>K，
+      并据此评估铀系衰变不平衡：氡逸失与
+      <sup>226</sup>Ra/<sup>238</sup>U、<sup>210</sup>Pb/<sup>226</sup>Ra 两个比值
+      由它们给出（第 5 章）</td></tr>
+  <tr><td>分层埋藏模型</td><td>按样品所在的两层或三层、各层的 U、Th、K、
+      取样层与到层界的距离折算 γ 剂量率（第 5 章）——即对高度异质性地层
+      （如在地层变化处采样）也能给出准确的剂量率。</td></tr>
+  <tr><td>PH-DR 可视化</td><td>在独立页面中显示并评估预热坪与剂量恢复实验（第 9 章）。</td></tr>
+  <tr><td>单颗粒</td><td>一张测片每个孔位的辐射源强度（逐孔填写或从工作簿读入），以及
+      为单颗粒数据优化的流程（第 8 章）</td></tr>
+</table>
+
+<p>完整的版本历史与新版下载地址见菜单栏上的 <i>About</i>。</p>
+
+<h2 id="download">2. 下载与安装</h2>
+
+<p>程序以对应系统的<b>便携版</b>发放，解压后直接运行，无需安装。
+暂时请联系<b>浙江大学 梁鹏</b>
+（<a href="mailto:pliang@zju.edu.cn">pliang@zju.edu.cn</a>）获取测试版，
+正式版我们尽快上线。</p>
+
+<h3>便携版</h3>
+<ol>
+  <li>解压对应系统的文件夹（<code>LDACv2.0.1-Windows-x64</code>、
+      <code>-Mac-x64</code> 或 <code>-Linux-x64</code>）。</li>
+  <li>启动：<code>LDAC.exe</code>（Windows）、<code>LDAC.app</code>（macOS）或
+      <code>./run_LDAC.sh</code>（Linux）。</li>
+  <li><i>File &rarr; Create Shortcut</i>：Windows 与 Linux 在桌面和开始菜单各建一个入口，
+      macOS 则把程序复制到「应用程序」文件夹并在桌面放一个链接；文件夹移动后需再执行一次。</li>
+</ol>
+
+<h3>双击打开文件</h3>
+<ul>
+  <li><i>File &rarr; Associate .ldac</i>：关联 LDAC 工程文件到该版本的 LDAC。</li>
+  <li><i>File &rarr; Associate .binx</i>：关联 BINX 测量文件到该版本的 LDAC。</li>
+  <li>Linux 不写关联：构建里带一个 <code>.desktop</code> 文件，在程序文件夹中
+      运行一次 <code>extras/install menu entry.sh</code> 即可。</li>
+</ul>
+
+<h3>设置文件</h3>
+<p>你自己的设置（分析人、工作目录、测片接受标准、仪器标定）存在程序文件夹的
+<code>localconfig.json</code>，在对话框点 OK 即写入。<b>初始值</b>写在
+<code>ldacpy/parameters/factory_settings.json</code>，程序从不改写它，
+因此可以在分发前改一次。</p>
+
+<h2 id="window">3. 窗口与工程</h2>
+
+<p>窗口由多个页面组成，页面顺序与通常的分析流程一致。</p>
+
+<table>
+  <tr><th>页面</th><th>在这里做什么</th></tr>
+  <tr><td><b>SAR / BINX analysis</b></td><td>读取测量文件，设置积分窗与模型，并将等效剂量写入数据表</td></tr>
+  <tr><td><b>Summary</b></td><td>样品信息、剂量率输入、测片表、分析结果与年龄</td></tr>
+  <tr><td><b>De Calculation</b></td><td>统计量、图形及所选年龄模型</td></tr>
+  <tr><td><b>Age Models</b></td><td>MAM、MAX、FMM、ADM 的参数与运行按钮</td></tr>
+  <tr><td><b>FR and Component fitting</b></td><td>fast ratio 与单条衰减曲线的组分</td></tr>
+  <tr><td><b>PH-DR visualization</b></td><td>预热坪与剂量恢复实验</td></tr>
+  <tr><td><b>Fading Correction</b></td><td>长石的 <i>g</i> 值</td></tr>
+  <tr><td><b>Age-depth model</b></td><td>整条剖面的贝叶斯年龄–深度模型：各样品按深度顺序一起拟合（该页仍在测试，进入时需输入口令，口令请向作者索取）</td></tr>
+  <tr><td><b>Batch Dose Rate</b></td><td>批量计算多个样品的剂量率</td></tr>
+</table>
+
+<h3>工程</h3>
+<ul>
+  <li><b>New</b>（<span class="kbd">Ctrl+N</span>）新建空分析。</li>
+  <li><b>Open</b>（<span class="kbd">Ctrl+O</span> 或 <span class="kbd">Ctrl+I</span>）
+      打开 <code>.ldac</code> 工程、<i>导入</i>旧版 LDAC 工作簿
+      （<code>.xlsm</code>、<code>.xlsx</code>，不回写），或把
+      <code>.binx</code> 测量读进 SAR 页。</li>
+  <li><b>Save</b> / <b>Save As</b>（<span class="kbd">Ctrl+S</span>、
+      <span class="kbd">Ctrl+Shift+S</span>）保存整份分析：样品、剂量率输入、
+      序列、测片表、设置、各页图形，以及 SAR 与 FR 页的状态。</li>
+  <li><b>Undo</b> / <b>Redo</b>（<span class="kbd">Ctrl+Z</span>、
+      <span class="kbd">Ctrl+Shift+Z</span>）撤销或恢复修改；
+      <span class="kbd">F5</span> 重新运行分析。</li>
+</ul>
+
+<h2 id="sample">4. 样品信息</h2>
+
+<p><i>Summary</i> 页左上方的样品信息栏记录：<i>Lab ID</i>、<i>Field No.</i>、
+产地、补充信息、沉积物类型、读数仪、分析人、送样人及送样日期。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/02_panel_sample.png" alt="样品信息栏">
+  <figcaption>图 2 &nbsp;样品信息栏。</figcaption>
+</figure>
+
+<h3>位置导览图</h3>
+<p>坐标可采用十进制度、度分或度分秒格式输入，地图将自动居中并标记该位置。
+<i>Elevation</i> 为海拔高度（m），用于宇宙射线剂量率计算；有效范围为
+<b>−500 至 8848.86 m</b>。<i>Depth</i> 为样品距地表的深度。</p>
+
+<p><i>Depth</i> 下方的小图标打开<b>上覆水深</b>小窗：填写样品埋藏期间其上方的水柱厚度（湖、河、海）。
+水与沉积物同样都是上覆层，因此填写后宇宙射线剂量率按
+<i>水深 × 1.0 + 深度 × 容重</i>（hg/cm²）计算，不再只用 <i>深度 × 容重</i>；
+<b>No water</b> 可清除该填写，恢复为只有沉积物的情形。小窗下方实时显示两者相加的上覆层厚度。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/02b_map_location.png" alt="位置导览图">
+  <figcaption>图 3 &nbsp;地图、坐标与海拔。</figcaption>
+</figure>
+
+<h3>Auto fill sample info</h3>
+<p><i>Auto fill sample info</i> 读取送样单，并根据<b>实验室编号</b>匹配样品所在行，
+自动填写野外编号、坐标、高程与深度、样品区域、沉积物类型、送样人及送样时间。
+送样单未提供的字段保留原有值，因此不会覆盖手工填写的信息。</p>
+
+<p>程序根据表头文字进行识别，支持中文和英文（<code>样品区域</code> / <code>Site</code>、
+<code>野外编号</code> / <code>Field ID</code>、<code>经度</code> /
+<code>Longitude</code>、<code>高程</code> / <code>Altitude</code>），
+送样单不必使用固定版式。</p>
+
+<figure>
+  <img src="user_guide_images/31_submission_form_ZJU.png" alt="浙江大学的送样申请单">
+  <figcaption>图 4 &nbsp;本实验室的送样申请单：一行一个样品，左侧是野外数据，
+  右侧是送样人、送样时间与备注。程序自带一份现成的表格，可直接下载：<a
+  href="examplesForm/ZJUL_SubmissionForm-2026.xlsx"
+  download>ZJUL_SubmissionForm-2026.xlsx</a>。</figcaption>
+</figure>
+
+<h2 id="dose">5. 剂量率信息</h2>
+
+<p>本栏集中设置剂量率计算所需的全部输入。留空字段不参与计算。</p>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:573px" src="user_guide_images/03_panel_dose_rate.png" alt="未勾选 γ 能谱的剂量率信息栏">
+    <figcaption>图 5 &nbsp;未勾选 <i>&gamma; spectrometry</i>：四行元素含量可手工填写
+    或由 <i>Auto fill elements</i> 导入，下面的铀系衰变平衡参数处于禁用状态。</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:573px" src="user_guide_images/03b_panel_dose_params.png" alt="勾选 γ 能谱与分层埋藏模型的剂量率信息栏">
+    <figcaption>图 6 &nbsp;勾选 <i>&gamma; spectrometry</i>：四行元素含量由报告提供并锁定，
+    氡逸失与两个比值变为可编辑状态。图中同时勾选了 <i>Apply layer model</i>，
+    因此其右侧显示相应图标；未完成分层表时显示 <i>not configured</i>。</figcaption>
+  </figure>
+</div>
+
+<h3>粒度与蚀刻</h3>
+<ul>
+  <li><b>Grain size</b>（µm）给出上下限。小于 <b>60 µm</b> 的细粒会保留部分 α 剂量，
+      由 a 值描述。</li>
+  <li><b>Etching medium</b>：<code>40% HF</code>、<code>10% HF</code>、
+      <code>30% H2SiF6</code> 或 <code>None</code>。它决定 <i>Etch time</i>
+      的单位（HF 按分钟，其余按天），也决定是否做蚀刻深度校正：
+      <code>None</code>、H2SiF6 整体蚀刻、以及小于 <b>40 µm</b> 的颗粒都没有这一深度。</li>
+  <li><b>Etch depth</b> 默认 18–22 µm，即实验室的 HF 常规值；行后的小图标
+      <img class="mark" src="user_guide_images/icon_etch.png" alt="蚀刻实验表的图标" width="18" height="18">给出这一区间的依据（图 14）。</li>
+</ul>
+
+<h3>元素含量</h3>
+<ul>
+  <li>U、Th、Rb 用 <code>ppm</code> 或 <code>Bq/kg</code>；K 用
+      <code>% K2O</code>、<code>% K</code> 或 <code>Bq/kg</code>。
+      框内自动换算，计算一律用 ppm 与 % K。</li>
+  <li><b>Internal</b>（颗粒内部）放射性核素用同样的单位。</li>
+  <li><b>Rb from K</b> 由钾推算铷，不必另填。</li>
+  <li><b>Water</b> 为干重百分比；有<b>有机质</b>时另填其百分比。</li>
+</ul>
+
+<h3>Auto fill elements</h3>
+<p>Rubidium (Rb) 行下面的按钮，从一张元素含量表里一次填入 U、Th、K、Rb 及
+其误差与单位；表一行一个样品，按 <b>Lab ID</b> 找到本样品那一行。表格可以是
+CSV、TSV、TXT，或 Excel 工作簿（<code>.xls</code>、<code>.xlsx</code>、
+<code>.xlsm</code>）；LDAC v1.0–v1.3 的工作簿则读它自己的 <i>Summary</i> 页。</p>
+<ul>
+  <li>样品未填写 <i>Lab ID</i> 时按钮处于禁用状态，因为程序需要据此匹配数据行。</li>
+  <li>表里没给误差的元素按数值的 <b>2 %</b> 计（钾 <b>5 %</b>），日志里那一行
+      会注明 <i>error assumed</i>。</li>
+  <li>已经填过的框不会悄悄被覆盖：表格数值与它一致时闪烁绿色，不一致时留一圈
+      <b>红框</b>，直到该框被改动或再读一张表为止。</li>
+  <li>当四行由 γ 能谱报告接管时，按钮与这四行一起变灰：含量来自那份报告。</li>
+</ul>
+
+<h3>γ 能谱</h3>
+<p>实验室报告给出五个核素活度——<sup>238</sup>U、<sup>226</sup>Ra、
+<sup>210</sup>Pb、<sup>232</sup>Th、<sup>40</sup>K。含量由第一、四、五个换算；
+<sup>226</sup>Ra / <sup>238</sup>U 说明气体以上的铀系是否完整，
+<sup>210</sup>Pb / <sup>226</sup>Ra 给出<b>氡逸失</b>比例。</p>
+
+<p>勾上 <b><i>&gamma; spectrometry</i></b> 后，四行元素含量交给报告：它们被锁定
+（不再手工填写），下面三行氡逸失与比值变为可编辑状态。图 5 和图 6 分别显示
+勾选前后的面板状态。</p>
+
+<p>勾上后，勾选框后面会出现一个小<b>图标</b><img class="mark" src="user_guide_images/icon_gamma.png" alt="γ 能谱的图标" width="18" height="18">：点击它打开五个核素活度的填表窗口
+（图 7），窗口画出两条衰变链，并把 U、Th、K 写回上面四行——氡逸失与两条比值一并
+写入。换算使用当前 <i>Conversion</i> 那一列的系数；没给误差的活度按 <b>2 %</b>
+计（钾 <b>5 %</b>）。</p>
+
+<figure>
+  <img src="user_guide_images/03c_gamma_spectrometry.png"
+       alt="γ 能谱五个核素活度的填表窗口">
+  <figcaption>图 7 &nbsp;勾选框后面的小图标打开报告的<b>五核素活度</b>：
+  ²³⁸U、²²⁶Ra、²¹⁰Pb、²³²Th、⁴⁰K 及其误差（Bq/kg），
+  背后画出两条衰变链。窗口把 U、Th、K 写回上面四行，并把氡逸失与两条比值
+  一并写入。</figcaption>
+</figure>
+
+<h3>含水量</h3>
+<p><i>Water</i> 为样品含水量的干重百分比。框后面的小<b>水滴</b><img class="mark" src="user_guide_images/icon_water.png" alt="含水量的水滴图标" width="18" height="18">打开
+<i>Water content and dose rate</i>（图 8）：本页的浓度、粒度、埋藏深度与
+转换系数都保持不变，只把含水量沿横轴扫过，并在曲线上拖一个标记读值——
+旁边给出相对本样品自己含水量的剂量率变化幅度。如果页面上已有 De（所选年龄模型的 De，或 <i>Input De</i> 中填写的 De），右侧还会以次纵轴画出相应的年龄随含水量的变化（按 De / Dr 计算，PADM2M 打开时按迭代年龄）。</p>
+
+<h3>氡逸失</h3>
+<p><i>Radon loss</i> 为样品中氡（²²²Rn）在衰变前逸出的比例：
+<b>0</b> 表示铀系在气体处处于平衡，<b>100</b> 表示全部逸出。
+行后面的小<b>图标</b><img class="mark" src="user_guide_images/icon_radon.png" alt="氡逸失的图标" width="18" height="18">打开 <i>Radon loss and dose rate</i>（图 9）：
+本页数据保持不变，逸出比例从 0 扫到 100 %，曲线上标出本样品的比例，
+并可拖动标记读值。与含水量曲线一样，它只是读数参考，不回写样品。</p>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:380px" src="user_guide_images/03d_water_contents.png"
+         alt="剂量率随含水量变化">
+    <figcaption>图 8 &nbsp;<i>Water content and dose rate</i>：总剂量率与它的四个
+    分量，虚线标出本样品计算所用的含水量，标记拖到 29.2 % 时读得 2.818，
+    而 15.0 % 处是 3.204 mGy/yr，低了 12.1 %。这只是读数参考，不回写样品。</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:380px" src="user_guide_images/03e_radon_loss.png"
+         alt="剂量率随氡逸失变化">
+    <figcaption>图 9 &nbsp;<i>Radon loss and dose rate</i>：总曲线与四个分量，
+    标出本样品的逸出比例（0.0 %），标记拖到 40.1 % 时读得 3.062，
+    比 3.204 mGy/yr 低 4.4 %。</figcaption>
+  </figure>
+</div>
+
+<h3>剂量率参数</h3>
+
+<table>
+  <tr><th>项目</th><th>可选值</th></tr>
+  <tr><td>转换系数</td><td><code>Adamiec1998</code>、<code>Guérin2011</code>（默认）、
+      <code>Liritzis2013</code>、<code>Cresswell2018</code></td></tr>
+  <tr><td>α 粒度衰减</td><td><code>Bell1980</code>、<code>Brennan1991</code>（默认）、
+      <code>Martin2014</code></td></tr>
+  <tr><td>β 粒度衰减</td><td><code>Mejdahl1979</code>、<code>Brennan2003</code>、
+      <code>Guérin2012-Q</code>（默认）、<code>Guérin2012-F</code></td></tr>
+  <tr><td>蚀刻衰减</td><td>α：<code>Bell1979</code>；β：<code>Bell1979</code> 或
+      <code>Brennan2003</code></td></tr>
+  <tr><td>a 值、密度</td><td>α 效率与容重（g/cm³，默认 1.6）</td></tr>
+</table>
+
+<p>参数块里有四行在列表后面各带一个小<b>图标</b>，点开就能看到该套系数的来源表，
+或以本样品尺寸标记的曲线：</p>
+
+<table>
+  <tr><th>图标在</th><th>打开什么</th></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_conversion.png" alt="转换系数表的图标" width="18" height="18"> <i>Conversion</i></td><td>所选那一套的九个系数——U、Th、K、Rb 各自的
+      α、β、γ 系数及其不确定度</td></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_attenuation.png" alt="衰减曲线的图标" width="18" height="18"> <i>α grain atten.</i></td><td>该套系数随粒径的衰减曲线，并标出本样品的
+      粒度</td></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_attenuation.png" alt="衰减曲线的图标" width="18" height="18"> <i>β grain atten.</i></td><td>β 的同一张曲线，同样标出粒度</td></tr>
+  <tr><td><img class="mark" src="user_guide_images/icon_attenuation.png" alt="衰减曲线的图标" width="18" height="18"> <i>β etch atten.</i></td><td>该套系数随蚀刻深度的曲线，并标出本样品的
+      蚀刻深度</td></tr>
+</table>
+
+<p><i>α efficiency</i> 一行另有自己的图标<img class="mark" src="user_guide_images/icon_a_value.png" alt="a 值表的图标" width="18" height="18">：打开 Durcan et al. (2015) 的 a 值表
+（例如粗粒石英 0.10 ± 0.02，图 15）。</p>
+
+<p>下面四张图就是这四处打开的窗口，取自演示样品（63–100 µm，蚀刻深度
+18–22 µm，转换系数 Guérin et al., 2011）：</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/03f_conversion_table.png"
+       alt="四套转换系数表">
+  <figcaption>图 10 &nbsp;四套系数的九个因子，正在使用的一套（Guérin et al.,
+  2011）用琥珀色标出（表头、数值与误差都一样），其余三套为灰色；下半区是铀的系数在 ²²²Rn 逸出处分成
+  “气体之前”与“气体之后”两段。这张表很宽，可放大阅读。</figcaption>
+</figure>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:320px"
+         src="user_guide_images/03g_alpha_grain_attenuation.png"
+         alt="α 粒度衰减曲线">
+    <figcaption>图 11 &nbsp;Brennan1991 的 α 粒度衰减：U、Th 与合成系数
+    三条曲线，阴影是本样品的 63–100 µm；虚线为该区间上剂量率所取的
+    平均值。</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:320px"
+         src="user_guide_images/03h_beta_grain_attenuation.png"
+         alt="β 粒度衰减曲线">
+    <figcaption>图 12 &nbsp;β 的同一张曲线（Guérin2012-Q），按本样品
+    粒度标出。</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:320px"
+         src="user_guide_images/03i_beta_etch_attenuation.png"
+         alt="β 蚀刻深度衰减曲线">
+    <figcaption>图 13 &nbsp;β 系数随蚀刻深度的曲线（Brennan2003），
+    标出本样品的 18–22 µm。</figcaption>
+  </figure>
+</div>
+
+<p>另外两处图标读法相同：<i>Etch depth</i> 后面那一个打开这个
+18–22 µm 所依据的 HF 蚀刻实验——10、20、40、60 分钟各去掉多少 µm，
+按矿物、酸浓度与搅拌方式分列（Duval et al., 2018）；<i>α efficiency</i> 后面那一个
+打开已发表的 a 值（Durcan et al., 2015）。两张都只供查阅，不写回样品。</p>
+
+<div class="figs">
+  <figure>
+    <img class="narrow" style="height:350px"
+         src="user_guide_images/03j_etch_table.png"
+         alt="蚀刻深度背后的蚀刻实验">
+    <figcaption>图 14 &nbsp;蚀刻深度所依据的 HF 蚀刻实验：石英在 40 % HF、长石
+    在 10 % HF 中经 10、20、40、60 分钟各去掉的 µm。本样品对应的一列一行
+    （石英、40 % HF、40 分钟）用琥珀色标出；上方是这一深度所带走的
+    α 剂量率随深度的变化，并标出本样品的 18 µm。</figcaption>
+  </figure>
+  <figure>
+    <img class="narrow" style="height:350px"
+         src="user_guide_images/03l_a_value_table.png"
+         alt="已发表的 a 值表">
+    <figcaption>图 15 &nbsp;已发表的 a 值，按矿物与粒度分列，每一个都注出
+    出处；本样品的取值（0.100 ± 0.020，粗粒石英）印在标题上。</figcaption>
+  </figure>
+</div>
+
+<p>勾上 <b><i>User-specified dose rates</i></b> 后，可逐项填入自己的 α、β、γ、宇宙与内部剂量率，
+覆盖算出的数值；单位随 <i>ka</i> / <i>yr</i> 开关，填入的框显示在勾选框下方。</p>
+
+<h3>分层埋藏模型</h3>
+<p>勾上 <i>Apply layer model</i> 后，γ 剂量率按样品周围的层位折算——两层，
+或中间隔一层的三层。勾选框后面会出现一列小图标<img class="mark" src="user_guide_images/icon_layer_model.png" alt="分层埋藏的图标" width="18" height="18">，点击即打开这张表（图 16）：
+各层的 U、Th、K，样品取自哪一层，样品到层界的距离 <i>d</i>，三层时还有中间层的
+厚度 <i>t</i>。面板上的三个含量会写进取样层那一行；反过来，一张空表填好后也会
+把它取样层的数据写回面板，所以两个地方都能录入。取消勾选，这张表、它的数字与
+那一列图标一并消失。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/03k_layermodel.png"
+       alt="分层埋藏模型的参数表">
+  <figcaption>图 16 &nbsp;<i>Layered burial model</i>：三层各自的 U、Th、K，
+  取样层为 B，<i>d</i> = 10 cm、<i>t</i> = 20 cm。左侧是 U 随 <i>d</i> 的
+  曲线——实线为该核素剂量率所占份额，虚线为该层的贡献；右侧是埋藏柱状图，
+  虚线圆为 γ 剂量率主要来自的 30 cm 范围。此处三层分别贡献 12.0、76.1、
+  12.0 %。</figcaption>
+</figure>
+
+<h3>宇宙射线剂量率</h3>
+<p><i>Age estimate</i> 一行后面的小图标<img class="mark" src="user_guide_images/icon_cosmic.png" alt="宇宙射线的图标" width="18" height="18">打开宇宙射线剂量率所依据的四张图
+（图 17）：<b>A</b> 剂量率随深度的标准曲线，<b>B</b> 地磁场强度校正表，
+<b>C</b> 海拔高度因子，<b>D</b> F、J、H 三个参数。一切按面板当下的取值
+（年龄区间、坐标、深度、容重、海拔）计算，底部一行印出本样品实际用到的数字：
+F、J、H、<i>f</i><sub>s</sub>、<i>f</i><sub>h</sub>、海平面剂量率与宇宙射线
+剂量率。只是读数参考，不回写样品。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/02c_cosmic_dose_rate.png"
+       alt="宇宙射线剂量率的四张图">
+  <figcaption>图 17 &nbsp;<i>Cosmic dose rate calculations</i>：<b>A</b> 剂量率
+  随深度（hg/cm²）的曲线，含 Prescott &amp; Hutton 的两条拟合与本样品的深度；
+  <b>B</b> 场强校正 <i>f</i><sub>s</sub> 随年龄区间与地磁纬度的分布，
+  并标出本样品所在的一格（λ = 37.1°）；<b>C</b> 高度因子
+  （1.1 km 处 <i>f</i><sub>h</sub> = 1.474）；<b>D</b> F、J、H。
+  底部给出本样品的 D<sub>c</sub> = 0.1628 mGy/yr。</figcaption>
+</figure>
+
+<h3>Batch Dose Rate</h3>
+<p><i>Batch Dose Rate</i> 页从一张表批量计算多个样品的剂量率，并写回该表。</p>
+
+<h2 id="sequence">6. 测量序列与预处理</h2>
+
+<p>本栏记录测量序列与预处理信息，使工程文件同时保存测量流程及其数据。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/04_panel_sequence.png" alt="序列信息栏">
+  <figcaption>图 18 &nbsp;测量序列与预处理。</figcaption>
+</figure>
+
+<ul>
+  <li><b>Protocol</b>——SAR、pIRIR、TT-OSL 等测量程序。
+      <b>测量文件名中包含该信息</b>，因此可由 <i>Info Check</i> 自动填入，
+      也可手动选择。其他字段包括<b>辐照日期</b>、激发功率、预热与切热温度、
+      检验剂量及激发时间、β 强度（如 70 %）和片径。</li>
+  <li><b>Dating mineral</b>：<code>Quartz</code>、<code>K-Feldspar</code>、
+      <code>Polymineral</code> 或 <code>Other</code>；列表可自行输入。</li>
+  <li><b>Sequence</b>：每步一行。<i>dose</i> 步带剂量系列，<i>heat</i> 步带温度与时间，
+      <i>stim</i> 步另带光源。给出测量文件（<code>.binx</code>、<code>.SEQ</code>）
+      与运行日志时，各步由程序读出并逐行比对，不一致者会被指出。</li>
+</ul>
+
+<p><b>导入序列信息。</b>点击工具栏上的 <i>Info Check</i>。程序将读取<b>本样品的测量
+文件及其配套序列文件</b>（<code>.SEQ</code>，或由序列编辑器保存的
+<code>.sec</code>），无需手动查找。文件中的各个步骤将与
+<i>Record sequence information</i> 表逐项对应；选择 <b>Update</b> 后，程序会将
+Lab ID、粒度、测年方法、读数仪及各步骤信息写入表单。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/33_InfoCheck.png"
+       alt="测量文件的 Info Check">
+  <figcaption>图 19 &nbsp;一次测量的 <i>Info Check</i>：样品号、粒度、测量协议与文件里的
+  仪器名称，逐项与表单上的值对照，下面是序列的各步骤。
+  此例七项中四项一致、三项不一致（红色）；按 <i>Update</i> 即把文件上的值
+  写回表单。</figcaption>
+</figure>
+
+<p>窗口逐项列出对照内容：<b>Lab ID</b>、<b>粒度</b>、<b>测量协议</b>、文件内名称、
+<b>仪器</b>（及其 System ID）与文件名，随后列出序列的每一步，包括剂量、
+预热与 cutheat 及测量条件。<i>In LDAC</i> 与 <i>In the files</i> 并列显示，<i>Result</i> 报告
+<b>matches</b>、<b>differs</b>（文件上的值用红色标出）、<b>incomplete</b> 或
+<b>cannot be read</b>。<i>Update</i> 写回一行，<i>Update all</i> 写回所有不一致的行，
+<i>Check again</i> 重新读一遍文件；底部一行统计数量，<i>What was read from the file</i>
+则显示这些值取自的原始文字。</p>
+
+<h3>测量文件的命名</h3>
+<p><i>Info Check</i> 要读文件名，所以批量测样的实验室最好把名字定成一个固定格式：
+实验室编号即每个样品的唯一 ID，一次 SEQUENCE 的文件名写成</p>
+
+<p><code>LabID (粒度) (测片)_协议_仪器.binx</code></p>
+
+<p>——例如 <code>ZJU23105 (63-100) (1-8)_dSAR_Fermi.binx</code>：最后一个下划线之前是实验室编号、
+粒度与测片，之后是协议与仪器——协议从名字里读，其余从文件里读。石英为默认，
+不加后缀；长石或多矿物样品在实验室编号后加 <code>KF</code> 或 <code>PM</code>，如
+<code>ZJU23105KF (63-100) (1-8)_pIRIR_Fermi.binx</code>；由它存出的工程延用同一顺序，只是把矿物
+码写全：<code>ZJU23105Q (63-100) Fermi_LDAC (v2.0.1).ldac</code>。</p>
+
+<p><b>读出仪与辐照日期</b>按文件保存。勾着 <b>Auto date</b> 时每个文件用自己带的日期；
+勾上 <i>Multi-readers</i> 后可逐行填日期，留空的行用面板上的 <i>Irradiation date</i>。
+整表只填一天，则样品只有一个辐射源强度。</p>
+
+<h2 id="aliquots">7. 测片数据表</h2>
+
+<p>测片表是所有模型实际计算的数据：每行一个测片，带 <i>D</i><sub>e</sub> 与误差、
+循环比、回授、fast ratio 与 IR 衰减。</p>
+
+<figure>
+  <img src="user_guide_images/06_table_aliquots.png" alt="测片数据表">
+  <figcaption>图 20 &nbsp;测片数据表。</figcaption>
+</figure>
+
+<h3>数据来源</h3>
+<ul>
+  <li><i>SAR / BINX analysis</i> 页分析后按 <i>Transfer data</i> 写入（第 8 章）；</li>
+  <li><b>Analyst</b> 的汇总表（<code>.anr</code>），按列名读取
+      （<code>ED</code>、<code>ED_Err</code>、<code>Recup1</code>、<code>RR1</code>……）；</li>
+  <li><b>LDAC 工作簿</b>（<code>.xlsm</code> / <code>.xlsx</code>）；</li>
+  <li>手工键入，或从电子表格粘贴。</li>
+</ul>
+
+<h3><i>Use</i> 与测片接受标准</h3>
+<ul>
+  <li>一行参与计算的条件是：<b>Use</b> 打勾，且 <i>D</i><sub>e</sub> 与误差都有数。
+      负剂量也照样参与，但只有 Normal 统计可以使用（第 11 章）。</li>
+  <li><i>Accept criteria</i> 只<b>标记</b>——把该格涂色、在提示里说明越界的限值——
+      从不替你拒绝。拒绝与否由 <i>Use</i> 或右键菜单决定。</li>
+  <li>数值连同自身误差一起判断：只有<b>计入误差后</b>仍然越界才会被标记。</li>
+</ul>
+
+<p><i>De</i> 列在计时型读数仪下是秒，其余是 Gy；两个单位靠样品辐射源强度换算。
+若整表<b>不止一个辐射源强度</b>，就没有单一的“秒”尺度，换算被关闭并锁定在 Gy。</p>
+
+<h2 id="sar">8. SAR / BINX 分析</h2>
+
+<p>本页把测量文件读成等效剂量。</p>
+
+<figure>
+  <img src="user_guide_images/16_window_sar_analysis.png" alt="SAR / BINX 分析页">
+  <figcaption>图 21 &nbsp;<i>SAR / BINX analysis</i> 页。</figcaption>
+</figure>
+
+<h3>读入文件</h3>
+<ol>
+  <li><i>File &rarr; Open</i> 选择 <code>.binx</code> / <code>.bin</code>，或把文件拖到页上。</li>
+  <li>选 <b>Signal</b>——<code>OSL</code>、<code>IRSL</code>，同一步测了多个温度时带温度。</li>
+  <li>每次加载文件时，对每个测片（单颗粒文件为每个颗粒）、每个测量条件，程序把首条信号记录的
+      <i>Data type</i> 设为 <code>Natural</code>；<i>Data type (file)</i> 仍显示文件原值，
+      可在 <i>Raw data</i> 中手动修改。</li>
+  <li>设定剂量的<b>单位</b>。</li>
+</ol>
+<p><i>Current file</i> 下拉框列出当前工作文件夹（<i>Workspace</i>）中的 <code>.binx</code> 文件；要读其它文件夹的文件，点 <i>Browse…</i>。点击下拉框下方的 <i>Show Sequence</i> 按钮，可在弹窗中查看同一文件夹里与 BINX 文件同名的 <code>.sec</code>（优先；没有时使用 <code>.SEQ</code>）文件。</p>
+<p><i>Summary</i> 页的 <i>Dating protocol</i> 下拉框后也有同样的 <i>SEQ</i> 按钮。
+弹窗可下拉选择当前文件夹中的其他 <code>.sec</code> 文件；右上角的 <i>Auto record SEQ</i>
+可将所选序列写入 Summary 的记录表。</p>
+<p>有配套序列时，<i>Recycl.</i> 自动选择相同辐照且测试条件完全相同的两次测量；
+<i>IR deplet.</i> 选择相同辐照下有 IR 激发与没有 IR 激发的测量，以有 IR 的测量为分子。</p>
+
+<figure>
+  <img src="user_guide_images/17_window_sar_raw_decay.png" alt="原始数据与衰减曲线">
+  <figcaption>图 22 &nbsp;记录、衰减曲线与积分窗。</figcaption>
+</figure>
+
+<h3>积分窗</h3>
+<ul>
+  <li>勾着 <b>Auto channel</b> 时，四个通道由两个时间算出：<i>Signal</i> 0.32 s、
+      <i>Background</i> 5.0 s，并从灯满功率前的起始段之后算起。</li>
+  <li>这两个时间（即通道宽度）属于<b>本机设置</b>：改动后立即写入
+      <code>localconfig.json</code>，下个测片文件按上次的宽度打开；工程文件里记着的窗口仍然
+      优先。单颗粒文件从 0.02 s / 0.2 s 开始（见第 8 章）。</li>
+  <li>两个时间框的上下箭头一次走<b>一个通道</b>：当前文件每通道 0.16 s 就走 0.16 s，
+      单颗粒文件 0.01 s 就走 0.01 s；未打开文件时仍为 0.5 s。数值不在通道格点上时，
+      第一次按键先落到该方向上最近的一个通道——5.00 s 按上是 5.12 s、按下是 4.96 s——
+      之后再逐格加减。</li>
+  <li>取消勾选后，四个通道手工填写并原样保留。</li>
+  <li><b>Background mode</b>：<code>lbg</code> 取记录末尾（信号已衰减）的若干秒；
+      <code>ebg</code> 取信号窗之后同样长度的“早期本底”，即 SAR 流程的用法。</li>
+</ul>
+
+<h3>模型与选项</h3>
+<table>
+  <tr><th>项目</th><th>含义</th></tr>
+  <tr><td>Decay model</td><td>拟合衰减曲线所用的模型</td></tr>
+  <tr><td>Growth model</td><td>剂量响应模型：Linear、Quadratic、Cubic、Exponential、
+      Two exponentials、Exponential + linear、GOK、OTOR 与 TTOR（第 1 章）</td></tr>
+  <tr><td>Previous BG for test</td><td>检验剂量用上一条记录的本底</td></tr>
+  <tr><td>Use recycled</td><td>再循环点参与拟合</td></tr>
+  <tr><td>Through origin</td><td>生长曲线过原点拟合</td></tr>
+  <tr><td>Fit error</td><td><code>covariance</code>（参数及其相关性）、
+      <code>chi2</code>（按约化卡方缩放）、<code>deviation</code>（平均偏差，
+      即 <i>Analyst</i> 的算法）</td></tr>
+  <tr><td>Measurement error</td><td>测量本身的误差，按平方和合成</td></tr>
+</table>
+
+<h3>接受准则</h3>
+<p>左栏的 <i>Acceptance criteria</i> 列出判断一张测片所用的限值：<i>Recycling ratio limit</i>（%）、
+<i>Max test dose error</i>（%）、<i>Max paleodose error</i>（%）、<i>Max Recup.</i>（单位可在
+Lx/Tx、% of N 与 % of TD 之间切换）、<i>Min IR deplet.</i> 与 <i>Tn signal &gt; 3σ above BG</i>。
+每条准则各有勾选框，勾上的才参与判断，其限值框也随之可用或变灰。越界的测片在 <i>Results</i> 框里
+写成红色，但默认只<b>标记</b>、不剔除：勾上 <i>Reject a disc that misses a criterion</i> 才按准则
+把它排除（单颗粒文件打开时该项已经勾着，由准则本身筛选）；不勾时，是否剔除由 <i>Accept</i> /
+<i>Reject</i> 按钮或测片表的 <i>Use</i> 决定。<i>Use errors when applying criteria</i>（默认勾选）
+让限值连同自身误差一起判断：只有计入误差后仍然越界才被标出。</p>
+
+<h3>测片、颗粒与伪单颗粒</h3>
+<p><i>Aliquot mode</i> 决定读法：<code>SA</code>（整片）、<code>SG</code>
+（单颗粒片中的一个颗粒）、<code>PSA</code>（同片颗粒相加）。整片文件打开为
+<code>SA</code>，单颗粒文件打开为 <code>SG</code>。</p>
+
+<h3>把结果写入测片表</h3>
+<p><i>Analyze all aliquots</i> 用当前设置把测量文件中的每张测片读一遍，<i>D</i><sub>e</sub>、误差、
+各比值与回授先写进本页的 <i>Sample data</i> 表（每张测片一行）；在 <i>Raw data</i> 表里取消
+<i>Used</i> 的记录不参与分析。核对之后按 <i>Transfer data</i>，有剂量的各行才写入 Summary 页的
+测片表：同一文件、同一测片的行被更新，缺少的行新建，本页的 <i>Accept</i> / <i>Reject</i> 标记
+与积分窗也随剂量一起写入；没有剂量的行留在 <i>Sample data</i> 表里，状态栏会逐一说明。</p>
+
+<h3>被中断的测量</h3>
+<p>中途停止又重新开始的测量会分成两个文件。打开第一个，按 <i>Merge BINX…</i>：
+记录按测量先后拼接，合并后的测量立即读入本页。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/25_dialog_merge_binx.png" alt="合并两个 BINX">
+  <figcaption>图 23 &nbsp;<i>Merge BINX…</i>。</figcaption>
+</figure>
+
+<figure>
+  <img src="user_guide_images/26_window_sar_merge.png"
+       alt="合并后的测量读入本页">
+  <figcaption>图 24 &nbsp;合并后的测量读入本页：8 张测片、248 条曲线，两份
+  文件的记录按测量先后拼接。<i>Source</i> 列仍注明每条记录来自哪个
+  文件，被中断切成两段的那张测片仍作为一张测片读。</figcaption>
+</figure>
+
+<h3>图件</h3>
+<p>左栏 <i>Plot parameters</i> 决定表格上方画什么（图 21）。打开文件时勾着两张——
+<i>Decay curves</i> 与 <i>Growth curve</i>，其余五张勾选后才画。勾选的图按勾选顺序排成一行：
+读信号的图在前，读剂量的图在后，每块左上角标出字母（A、B……），没勾的图不占位置。</p>
+<p>点击 <i>NatSAR</i> 按钮或标签时，<i>Growth curve</i> 会自动取消勾选；
+需要时可以再次手动勾选。</p>
+
+<table>
+  <tr><th>图</th><th>内容</th></tr>
+  <tr><td>Decay curves</td><td>记录的计数随刺激时间的衰减、其后的拟合曲线，以及用
+      各自颜色填出的信号窗与本底窗</td></tr>
+  <tr><td>Growth curve</td><td>各步骤的 <i>Lx/Tx</i> 随剂量的生长曲线与拟合，自然信号
+      引到等效剂量上</td></tr>
+  <tr><td>Test-dose sensitivity</td><td>每个循环的检验响应 <i>Tx/Tn</i>（约为 1），感量漂移
+      一眼可见</td></tr>
+  <tr><td>IRSL + OSL</td><td>同一步骤的红外刺激与其后测得的 OSL 相对而画；每个
+      步骤只有一种刺激的文件不提供这张。<b>Align initial points</b> 默认勾选，把同一步骤
+      的红外与 OSL 各按其记录自身的上升时间前移，使两条曲线从 0 一起开始；取消勾选则按
+      记录原始秒数绘制。<b>Log x</b> 和 <b>Log y</b> 可分别将时间轴和计数轴设为对数坐标；
+      时间轴与 <i>Decay curves</i> 一样按信号秒数标注，信号前的上升段不画在对数轴上</td></tr>
+  <tr><td>Abanico plot</td><td>被测片表接受的测片的剂量，按 Galbraith &amp; Green (1990)
+      的扇形图、精度轴与密度带画出</td></tr>
+  <tr><td>De comparison</td><td>文件每一种信号的剂量，一个测量条件一个点——剂量
+      是否随条件而变</td></tr>
+  <tr><td>Multi-signal DRC</td><td>勾选的各测量条件的生长曲线画在一张图上，各有
+      自己的颜色与标记；可把某条件的自然信号引到剂量轴上</td></tr>
+</table>
+
+<p>图名下面只属于该图的若干行：线宽、时间轴或计数轴取对数、每根轴读数
+所用的区间、分相显示（每个测量条件一段与刺激宽度相同的时轴带）；生长曲线还可画
+出等效剂量的误差（自然信号加减误差两条线都落到剂量轴）。对数时间轴上均匀分布
+约五个标注（0.1、0.3、1、3、10、30 s），两个标注之间的秒数用次刻度线标出，读数
+不落在标注上也有刻度可对；几个像素就要挤下一整个十进位时，那一段不画次刻度。
+<i>De comparison</i> 选择画什么（整次运行的 CAM、每个条件一点，或每张测片一点
+并按片号着色）以及是否在点上标注剂量；<i>Multi-signal DRC</i> 的 <i>Conditions</i> 列表
+选择画哪些曲线。</p>
+
+<p>再往下三张，是整次运行才会画出的图：</p>
+
+<figure>
+  <img src="user_guide_images/30_window_sar_multi_drc.png"
+       alt="三个 IRSL 温度的多信号 DRC">
+  <figcaption>图 25 &nbsp;110、140、170 &deg;C 三个条件的 <i>Multi-signal DRC</i>：
+  <b>A</b> 该测片的衰减曲线，分相显示把时轴按条件分段；<b>B</b> 勾选各条件的
+  生长曲线，颜色与其色带一致，自然信号各自引到对应的剂量上。</figcaption>
+</figure>
+
+<figure>
+  <img src="user_guide_images/30b_De_comparison.png"
+       alt="三个测量条件的 De 对比">
+  <figcaption>图 26 &nbsp;<i>De comparison</i>：<b>A</b> 各条件被接受测片的 CAM——
+  110 &deg;C 为 26.0 &plusmn; 0.8 s、140 &deg;C 为 30.5 &plusmn; 1.0 s、170 &deg;C 为
+  30.4 &plusmn; 1.1 s；<b>B</b> 其中一张测片的生长曲线与其自然信号。图下方
+  的表逐片给出剂量，并给出每个条件的 CAM。</figcaption>
+</figure>
+
+<figure>
+  <img src="user_guide_images/30c_IRSL-OSL.png"
+       alt="同一步骤的红外与蓝光刺激">
+  <figcaption>图 27 &nbsp;双 SAR 文件的 <i>IRSL + OSL</i>：<b>A</b> 同一步骤的两次刺激，
+  自然、检验剂量与一个再生点依次读出；<b>B</b> 自然信号的红外与蓝光
+  两段各自从其刺激起点计时相对而画——红外为深红、其后的 OSL
+  为蓝。<i>Step</i> 选择画哪一步，<i>All steps</i> 全部画出。</figcaption>
+</figure>
+
+<p><i>All figures</i> 设置整行共用的三项字号（轴名、轴上的数字、图例），并用
+<i>Save figure…</i> 写出这一行：一块整图，面板间隔 1 mm 并带字母，宽度为
+<i>Export width</i> 毫米（默认 150 mm，即一个印刷栏宽），分辨率 <i>Figure DPI</i>
+dpi，格式可为 PNG、SVG 或 PDF，写入工作区的 <i>Figures</i> 文件夹。屏幕上的图不受
+影响。写成 SVG 或 PDF 时，每根刻度、每个点与每根误差棒的端头都是独立的路径，刻度线
+的粗细在 Illustrator、Inkscape 里可以像其它线条一样直接改。<i>Grid</i> 一行决定这些
+图是否画网格（默认不勾：图一打开是干净的，需要时再勾；Abanico 图保留自绘的坐标框，
+本就没有网格），<i>Grid width</i> 设网格线的粗细。图例没有底色和外框，直接写在图上
+的空白处。</p>
+
+<h3>单颗粒</h3>
+<p>单颗粒文件每个颗粒一条记录。<i>Aliquot mode</i> 取 <code>SG</code>，本页一次处理一个颗粒：
+<i>Disc number</i> 与 <i>Grain number</i> 选定它，测片图上标出它所在的孔位，图表都只按
+这一个颗粒读。荧光若不高于所在孔位的本底，会被测片接受标准排除，
+所以单颗粒文件打开时 <i>Reject a disc that misses a criterion</i> 是勾着的。</p>
+
+<p><i>Analyze all grains</i> 逐一分析各测片中的每个颗粒，并将结果写入
+<i>Sample data</i> 表，每个颗粒占一行。</p>
+
+<figure>
+  <img src="user_guide_images/33_SingleGrainAnalysis.png"
+       alt="某一张单颗粒片上的一个颗粒">
+  <figcaption>图 28 &nbsp;2 号片上的一个颗粒：它的衰减曲线（<b>A</b>、把自然信号
+  引到剂量上的生长曲线（<b>B</b>），以及 <i>Sample data</i> 表里这片各颗粒的
+  剂量——当前颗粒为蓝色，被测片接受标准标记的为红色。表下那行给出被
+  接受测片的 CAM。</figcaption>
+</figure>
+
+<p>一张单颗粒片上各孔位的辐射源强度并不相同，所以在 <i>File &rarr; Source
+calibration</i> 的 <i>Single grain</i> 页里按颗粒逐个标定（图 29）：标准石英
+每个颗粒达到页上给定剂量所需的秒数，以及由此得到的辐射源强度。
+此后每个颗粒用自己孔位的辐射源强度。<b>一台单颗粒仪器一张测片</b>：页首的
+<i>Instrument</i> 列表选择要编辑的仪器，<i>Add instrument&hellip;</i> 为另一台读数仪
+新增一张测片，<i>Remove</i> 删除当前仪器的标定；每个颗粒按其<b>测量文件所用仪器</b>
+的那张测片换算。本实验室的这份标定存为
+<a href="examplesForm/ZJUL_SG_DoseRate.csv" download>ZJUL_SG_DoseRate.csv</a>（标准样各颗粒的剂量与标定日期），
+选择 <i>Load CSV…</i> 即可导入。</p>
+
+<figure>
+  <img class="narrow"
+       src="user_guide_images/32_SingleGrainSourceCalibration.png"
+       alt="单颗粒片各孔位的辐射源强度">
+  <figcaption>图 29 &nbsp;一张测片的逐孔标定：标准样各颗粒的剂量与由此
+  得到的辐射源强度，测片图按各孔辐射源强度着色、当前颗粒加圈，两张图下是
+  该片的均值、标准差与区间。</figcaption>
+</figure>
+
+<h2 id="preheat">9. PH-DR visualization</h2>
+
+<p>本页按照<b>预热坪</b>或<b>剂量恢复</b>实验的分析方式组织一次测量运行，
+并显示用于判读的图形。</p>
+
+<figure>
+  <img src="user_guide_images/22_window_ph_dose_recovery.png" alt="PH-DR">
+  <figcaption>图 30 &nbsp;一次剂量恢复实验。</figcaption>
+</figure>
+
+<ul>
+  <li><b>测试条件来源：</b>预热温度与切热温度直接从测量文件读取，无需重复输入。</li>
+  <li><b>左栏：</b>设置参与分析的记录、切热与预热温度的对应关系，以及要显示的测片。</li>
+  <li><b>图件：</b>在左栏 <i>Plot parameters</i> 里勾选——<i>PH (D-T plot)</i>（<i>D</i><sub>e</sub> 随预热温度）、
+      <i>DRT plot</i>（剂量恢复比 <i>D</i><sub>e</sub> / 给定剂量）、<i>DRT hist</i>（恢复比的直方图，
+      默认不勾）与 <i>Recycl./Recup.</i>（循环比与回授）；下方另有该测片的生长曲线。</li>
+</ul>
+
+<div class="figs">
+  <figure>
+    <img src="user_guide_images/23_window_ph_cutheats.png" alt="切热分组">
+    <figcaption>图 31 &nbsp;切热分组。</figcaption>
+  </figure>
+  <figure>
+    <img src="user_guide_images/24_window_ph_sample_menu.png" alt="样品菜单">
+    <figcaption>图 32 &nbsp;本次运行的样品。</figcaption>
+  </figure>
+</div>
+
+<p><b>结果判读：</b>预热坪是 <i>D</i><sub>e</sub> 随预热温度保持稳定的温区。
+剂量恢复是实测剂量与给定剂量之比，应结合其不确定度和测片的离散度进行评价。</p>
+
+<h2 id="calculate">10. 剂量率与年龄</h2>
+
+<figure>
+  <img class="narrow" src="user_guide_images/05_panel_calc.png" alt="剂量率与年龄">
+  <figcaption>图 33 &nbsp;剂量率、年龄与年龄范围。</figcaption>
+</figure>
+
+<ul>
+  <li>面板列出各分量——α、β、γ、宇宙、内部——已计入含水量与有机质校正，并给出总和。</li>
+  <li><b>宇宙射线</b>由海拔、深度与容重读取；<b>分层模型</b>按样品周围的层位折算 γ 分量。</li>
+  <li><b>年龄</b> = <i>D</i><sub>e</sub> / 剂量率。需要时用 <b>datum</b> 校正按已知
+      偏移（公元年）平移年龄。</li>
+  <li>年龄用 <i>ka</i> 或 <i>yr</i> 表示，旁边的 <i>Round</i> 决定表格里年龄的取整步长：<i>ka</i> 时为 0.01、0.1、1 ka（默认 0.01 ka，即 10 年），<i>yr</i> 时为 5、10、100 年；上方结果面板中的年龄仍保留全部位数。</li>
+</ul>
+
+<h2 id="models">11. 等效剂量统计与图形</h2>
+
+<p>本页显示等效剂量的统计量、图形，以及所勾选的年龄模型。</p>
+
+<figure>
+  <img src="user_guide_images/07_window_de.png" alt="De Calculation 页">
+  <figcaption>图 34 &nbsp;<i>De Calculation</i> 页。</figcaption>
+</figure>
+
+<h3>统计量</h3>
+<ul>
+  <li>COM 与 CAM；通过不动点迭代估计离散度；剖面似然及其 95 % 区间；
+      加权偏度与 χ² 同质性检验。</li>
+  <li><b>Normal</b> / <b>Log-Normal</b>：Log-Normal 对剂量取对数，因此零或负剂量不能使用，
+      程序会列出受影响的测片；Normal 按原值计算，模型名带 <b>-ul</b>
+      （<code>CAM-ul</code>、<code>MAM-3ul</code>、<code>FMM-ul</code>）。</li>
+  <li>离散度始终采用不动点迭代结果；<i>Plot-Lik (profile log-likelihood)</i> 决定离散度旁显示哪种偏差
+      （剖面似然的 95 % 区间，或 1/√(2·OD²·Σw²)），并据此在 CAM 行小图标弹出的窗口中画出与剂量似然
+      并排的离散度剖面似然。离散度四舍五入为 0 % 时只显示 <b>0</b>。</li>
+</ul>
+
+<h3>图形</h3>
+<p>共六种：<b>Radial plot</b>、<b>KDE/PDF</b>、<b>Abanico plot</b>、
+<b>Histogram</b>、循环比（<i>Recycling ratio</i>）、<b>Recuperation</b>。
+最多同时画四张；新工程打开时为并排四张：
+<b>A</b> 径向图、<b>B</b> Abanico 图、<b>C</b> KDE/PDF、<b>D</b> 循环比直方图。</p>
+<p>离散度的剖面似然不再是这里的图：它画在 CAM 行小图标弹出的窗口中，与中心剂量的似然曲线左右并排，剖面由 <i>Plot-Lik</i> 算出。</p>
+
+<p>每张图都可按本页的 <i>Export width</i>（150 mm）与 <i>Figure DPI</i>（400）
+写成 <b>PNG</b>、<b>SVG</b> 或 <b>PDF</b>。SVG 与 PDF 是矢量图，曲线是矢量、文字仍是文字。
+所有写出的文件<b>都不带白底</b>：图本身没有“纸”，放到幻灯片或彩色版面上会透出底色；
+图上画出来的东西（直方图的淡色填充、图例背后的底色框）照常保留。</p>
+
+<h3>参与计算的行</h3>
+<p>凡 <i>Use</i> 打勾且 <i>D</i><sub>e</sub> 与误差都有数的行。负剂量也参与，
+但只能由 Normal 统计使用。</p>
+
+<h2 id="agemodels">12. 年龄模型</h2>
+
+<figure>
+  <img src="user_guide_images/11_window_age_models.png" alt="Age Models 页">
+  <figcaption>图 35 &nbsp;<i>Age Models</i> 页。</figcaption>
+</figure>
+
+<table>
+  <tr><th>模型</th><th>含义</th></tr>
+  <tr><td><b>CAM</b></td><td>中央年龄模型，估计离散度</td></tr>
+  <tr><td><b>COM</b></td><td>共同年龄模型，不考虑离散度</td></tr>
+  <tr><td><b>ADM</b></td><td>平均剂量模型，用一个 σ<sub>m</sub>，无抽样链</td></tr>
+  <tr><td><b>IEU</b></td><td>内部–外部一致性模型（Smedley, 2015）：从最低剂量向上累积判据
+      <i>R</i> = α<sup>2</sup><sub>in</sub> / α<sup>2</sup><sub>ex</sub>，取“充分晒退组”的加权平均；
+      每个测片的误差里先加上 <i>MAM-3</i> 行的过分散
+      σ<sub>b</sub></td></tr>
+  <tr><td><b>MAM-3</b>、<b>MAM-4</b></td><td>最小年龄模型，三或四参数，用蒙特卡洛链抽样</td></tr>
+  <tr><td><b>MAX-3</b>、<b>MAX-4</b></td><td>最大年龄模型，同样抽样</td></tr>
+  <tr><td><b>FMM</b></td><td>分量年龄的有限混合模型（Galbraith &amp;
+      Green, 1990）：各分量为 ln <i>D</i><sub>e</sub>（Normal 统计下为
+      <i>D</i><sub>e</sub> 本身）的正态分布，共用一个离散度
+      σ<sub>b</sub>，分量数由 BIC 选择</td></tr>
+</table>
+
+<p>这些勾选就是本样品的<b>选中模型</b>：勾了的画在图上，并出现在 <i>Results</i> 表、
+<i>Full table</i> 与报告中；未选中的模型不显示。勾选模型后，该模型同时成为
+<b>报告用模型</b>，<i>Preferred model</i> 只在勾选的模型里另选。
+<i>Full table</i> 中每个勾选的模型占一列年龄——MAM 标 *、MAX 与 FMM 标 **、
+ADM 标 †、CAM 不带标号。</p>
+
+<h3>参数</h3>
+<table>
+  <tr><th>模型</th><th>默认值</th></tr>
+  <tr><td>MAM / MAX</td><td>迭代 8000、burn-in 500、抽稀 10；初始参数由数据推算，也可自填</td></tr>
+  <tr><td>MAM-3</td><td>σ<sub>b</sub> = 0.11 ± 0.04</td></tr>
+  <tr><td>ADM</td><td>σ<sub>m</sub> = 0.10 ± 0.02，重抽样 5000，区间 95 %</td></tr>
+  <tr><td>FMM</td><td><i>Auto</i> 管分量数时 σ<sub>b</sub> = 0.11；对 K = 1…6 逐一拟合，由 BIC 选择</td></tr>
+  <tr><td>蒙特卡洛</td><td>5000 次；<i>Random seed</i> 可让同一运行完全重复</td></tr>
+</table>
+
+<p>σ<sub>b</sub> 与 σ<sub>m</sub> 按<b>百分数</b>填（<code>11</code> 即 0.11）。
+γ 与 μ 是对数剂量参数，不随剂量单位换算；<i>D</i><sub>e</sub> 随单位走。
+MAM-4 若拟合出 γ &gt; μ，结果写成红色并给出提示——此时数据只支持一个分量，
+应改用三参数模型。MAX-4 不做此标记。</p>
+
+<h2 id="fading">13. 异常衰减与 KF-De 校正</h2>
+
+<figure>
+  <img class="narrow" src="user_guide_images/12_window_fading.png" alt="异常衰减校正">
+  <figcaption>图 36 &nbsp;长石的 <i>g</i> 值。</figcaption>
+</figure>
+
+<p><b>Fading Correction</b> 页测定长石的异常衰减：给出 <i>g</i> 值（%/decade）、
+所用的两个测量时间与参与计算的测片，并按 Huntley &amp; Lamothe (2001) 给出校正后的年龄，
+<i>g</i> 值以两天为参考。</p>
+
+<p>Summary 页的 <b>Optional KF-De correction</b> 区域把校正施加在<b>年龄模型的结果</b>上：
+<i>Residual subtraction</i> 一行填残余剂量（Gy）与误差，该剂量从模型给出的 De 中扣除（误差平方和相加），
+再由这个 De 计算年龄；得到的年龄再用 <i>g-value (2 d)</i> 一行的 <i>g</i> 值做异常衰减校正。
+两步都不施加到测片上：年龄模型、De 表格与图都按实测剂量计算，
+校正后的年龄单独一列与实测年龄并列。</p>
+
+<h2 id="fastratio">14. Fast ratio 与组分分解</h2>
+
+<figure>
+  <img src="user_guide_images/27_window_fast_ratio.png" alt="fast ratio 与组分">
+  <figcaption>图 37 &nbsp;fast ratio 与单条曲线的组分。</figcaption>
+</figure>
+
+<p>本页读入测量文件中的<b>一条</b>记录，给出两种读数：</p>
+<ul>
+  <li><b>Fast ratio</b>——衰减曲线两个窗口中快组分与中、慢组分之比
+      （Durcan &amp; Duller 2011）。光源功率取该文件读数仪的标定值；
+      蓝光 LED 在 100 % 时为 56 mW/cm²，IR 与绿光在测量后填写。</li>
+  <li><b>组分分解</b>——把曲线分解为各组分，并列出每个组分的参数。</li>
+</ul>
+
+<div class="figs">
+  <figure>
+    <img src="user_guide_images/28_panel_fr_decomposition.png" alt="组分分解">
+    <figcaption>图 38 &nbsp;组分分解。</figcaption>
+  </figure>
+  <figure>
+    <img src="user_guide_images/29_table_fr_records.png" alt="记录表">
+    <figcaption>图 39 &nbsp;该文件的记录。</figcaption>
+  </figure>
+</div>
+
+<p>记录表列出文件中的各条记录及其窗口与比值；打开的文件与停留的记录随工程保存。</p>
+
+<h2 id="report">15. 报告与导出</h2>
+
+<p><i>Export Report</i> 生成样品 PDF 实验室报告，包括样品与剂量率信息、等效剂量与年龄、
+年龄模型（表 5）及完整参数表（表 6）。表 6 与窗口中的 <i>Full table</i> 按列对应；
+每个选中模型占一列，报告所采用模型的年龄以<b>粗体</b>显示。演示报告可从此处下载：
+<a href="examplesForm/ZJU23105Q%20(63-100)%20Report_LDAC(v2.0.1).pdf" download>ZJU23105Q (63-100) Report_LDAC(v2.0.1).pdf</a>。</p>
+
+<figure>
+  <img class="narrow" src="user_guide_images/13_report_page1.png" alt="报告首页">
+  <figcaption>图 40 &nbsp;报告。</figcaption>
+</figure>
+
+<ul>
+  <li><b>报告插图</b>取自 SAR 页，并排组成带有 A、B 等字母标识的版面。
+      样品图形同时写入工程旁的 <code>Figures/</code>；若没有版面，
+      则使用其中的 <code>Growth curves.png</code> 作为代表性生长曲线。</li>
+  <li><b>Table of a folder…</b> 将多个工程的结果汇总为一张表。</li>
+  <li><b>Export results</b> 将样品数据表导出为 Excel 工作簿。</li>
+</ul>
+
+<h2 id="settings">16. 偏好设置与测片接受标准</h2>
+
+<figure>
+  <img class="narrow" src="user_guide_images/14_dialog_preferences.png" alt="偏好设置">
+  <figcaption>图 41 &nbsp;<i>Preferences</i>。</figcaption>
+</figure>
+
+<table>
+  <tr><th>设置</th><th>作用</th></tr>
+  <tr><td>Analyst</td><td>报告署名的分析人</td></tr>
+  <tr><td>Processes</td><td>并行计算可用的进程数；勾 <i>auto</i> 取本机线程数的一半</td></tr>
+  <tr><td>Interface scale</td><td>0.60 – 2.00（默认 1.00），在系统缩放之上再乘</td></tr>
+  <tr><td>Figure text</td><td>图上的字、线与点在屏幕比文件里大多少：1.00 – 2.00（默认 1.25）</td></tr>
+  <tr><td>Set workspace</td><td>文件对话框的起始目录；打开工程时自动切换</td></tr>
+</table>
+
+<h3>Accept Criteria</h3>
+
+<figure>
+  <img class="narrow" src="user_guide_images/15_dialog_criteria.png" alt="接受准则">
+  <figcaption>图 42 &nbsp;<i>Accept criteria</i>。</figcaption>
+</figure>
+
+<table>
+  <tr><th>测片接受标准项</th><th>默认</th></tr>
+  <tr><td>循环比</td><td>0.90 – 1.10</td></tr>
+  <tr><td>IR 衰减</td><td>≥ 0.80</td></tr>
+  <tr><td>回授</td><td>≤ N 的 5.00 %</td></tr>
+  <tr><td>Fast ratio</td><td>≥ 15 %</td></tr>
+  <tr><td>De 误差</td><td>≤ 10 %</td></tr>
+  <tr><td>De</td><td>≥ 0 Gy</td></tr>
+</table>
+
+<p>所有测片接受标准项默认<b>开启</b>，并可分别设置。测片接受标准只负责<b>标记</b>测片：
+将相关单元格着色，并在提示中显示未通过的限值；程序不会自动剔除测片，
+是否纳入计算仍由表中的 <i>Use</i> 决定。</p>
+
+<h3>Source Calibration</h3>
+<p><i>File &rarr; Source Calibration</i> 保存仪器、辐射源强度与 <i>System ID</i>、
+辐照源半衰期与同位素，以及实验室名称；实验室名称将显示在报告中，并写入报告文件名。
+该表可按 CSV 读写（<i>Load CSV…</i>、<i>Save CSV…</i>），一行一台仪器。同一对话框的 <i>Single grain</i> 页保存<b>每台单颗粒仪器</b>各自单颗粒片的逐孔标定
+（第 8 章，图 29）：页首的 <i>Instrument</i> 列表选择仪器，<i>Add instrument…</i>
+为另一台仪器增加测片，<i>Remove</i> 删除当前仪器的标定。颗粒按测量文件所用仪器的测片换算。</p>
+
+<h3>Restore Factory Settings</h3>
+<p><i>File &rarr; Restore Factory Settings</i> 删除 <code>localconfig.json</code>，
+并恢复 <code>ldacpy/parameters/factory_settings.json</code> 中的初始设置。
+当前已打开工程中的测片接受标准、仪器表和实验室名称保持不变，直至工程再次保存。</p>
+
+<h2 id="ai">17. AI 助手</h2>
+
+<div class="figs" style="align-items:flex-start">
+  <figure style="flex:1 1 200px">
+    <img src="user_guide_images/43a_ai_settings_zh.png" alt="AI 设置">
+    <figcaption>图 43 &nbsp;<i>AI settings…</i>：开关、服务、模型与密钥，以及各个可选项。</figcaption>
+  </figure>
+  <figure style="flex:1 1 200px">
+    <img src="user_guide_images/43b_ai_chat_sample_zh.png" alt="AI 助手回答 LDAC 的优势">
+    <figcaption>图 44 &nbsp;问 LDAC 的优势：答案来自本手册第 1 章，分条列出。</figcaption>
+  </figure>
+  <figure style="flex:1 1 200px">
+    <img src="user_guide_images/43c_ai_chat_manual_zh.png" alt="AI 助手回答 MAM 模型的数学原理">
+    <figcaption>图 45 &nbsp;问 MAM 模型的数学原理：答案取自本程序的笔记（Liang &amp; Forman, 2019），并列出公式。</figcaption>
+  </figure>
+</div>
+
+<p>点击工具栏上的 <i>AI Assistant</i>（或按 <span class="kbd">Ctrl+Shift+A</span>），主窗口右侧会打开一个独立的对话窗口 <b>Lumi</b>，主窗口照常可操作。它读取当前打开的工程（样品信息、剂量率、统计与年龄等页面上的数字），回答关于这个样品的问题并按步骤给出建议；也能回答软件的用法（检索本手册）和释光测年方法本身的问题——内置文献库会给出答案并附完整参考文献。</p>
+
+<p>第一次使用：点右上角的 <i>AI settings…</i>，勾选 <i>Enable the AI assistant</i>，在 <i>Provider</i> 下拉框中选择服务（内置 DeepSeek、通义千问 Qwen、Kimi、智谱 GLM、百度文心 ERNIE、腾讯混元、讯飞星火、MiniMax、阶跃 StepFun、硅基流动、OpenAI、Anthropic Claude、Google Gemini、xAI Grok、Mistral、Groq、OpenRouter 与 Ollama（本机 / local）；选中即自动填入服务地址与模型，两者仍可再改，选 <i>Custom / 自定义</i> 可自填任意兼容 OpenAI 的服务地址，默认 <code>https://api.deepseek.com</code>），再填 API key（也可放在环境变量 <code>LDAC_AI_API_KEY</code> 或该服务的环境变量如 <code>DEEPSEEK_API_KEY</code>、<code>OPENAI_API_KEY</code> 中），然后点 <i>Save</i>。<b>开关未勾选时程序不读取、不发送任何数据</b>；开启后每次提问只发送对话与当前样品的<b>摘要</b>，测片表须另勾 <i>Send the aliquot table</i> 才会发送。</p>
+
+<table>
+  <tr><th>控件</th><th>作用</th></tr>
+  <tr><td>Enable the AI assistant</td><td>总开关；关闭时不读取、不发送</td></tr>
+  <tr><td>Record procedure…</td><td>记录一个标准样品的操作步骤与关键参数——SAR 页的设置、Summary 页填写的样品信息与剂量率，以及两个 <i>Auto fill</i> 读取的表格；下一个样品可按此流程分析。录制期间按钮显示 <i>■ Stop recording (N)</i>，点击后为这份记录起名保存</td></tr>
+  <tr><td>Text size</td><td>对话文字的字号（8–24 pt），随设置保存</td></tr>
+  <tr><td>Send / Stop / Clear</td><td>发送（回车同）、中断本次回答、清空对话</td></tr>
+  <tr><td>AI settings…</td><td>开关、服务（<i>Provider</i>、<i>Endpoint</i>、<i>Model</i>）、API key、超时与回答语言；以及三个选项：<i>Send the aliquot table</i>（允许发送每个测片的 <i>D</i><sub>e</sub> 与误差）、<i>Let the assistant run the program</i>（允许助手执行分析动作：<i>Analyze all aliquots</i>、<i>Transfer data</i>、<i>Run analysis</i>、<i>Save</i>、按记录的标准流程套用参数、两个 <i>Auto fill</i> 按钮与 <i>Info Check</i>；默认每步先询问）与 <i>Allow all</i>（勾上后每个动作都不再询问）</td></tr>
+</table>
+
+<p>回答中的编号步骤以小圆圈数字显示，可疑或空白的项目以<b>红色</b>标出。回答仅供参考，正式结果以程序算出的数值为准。</p>
+
+<h2 id="appendix">附录</h2>
+
+<h3>样品分析流程</h3>
+<p>以下为单个样品的推荐分析流程；每一步均标明详细说明所在章节。</p>
+<ol>
+  <li><b>打开并分析测量文件</b>：使用 <i>File &rarr; Open</i> 打开仪器的 <code>.binx</code> 测量文件
+      （或将其拖入窗口）。程序将文件载入 <i>SAR / BINX analysis</i> 页。在该页设置
+      信号、积分窗以及衰减和生长模型，选择 <i>Analyze all aliquots</i>（单颗粒选择
+      <i>Analyze all grains</i>），结果先写进本页的 <i>Sample data</i> 表；核对后选择
+      <i>Transfer data</i>，各测片的 <i>D</i><sub>e</sub>、不确定度以及循环比、IR 衰减与回授
+      即写入 <i>Summary</i> 页的测片表，样品编号、粒度与读出仪等仍空着的字段也从文件补入
+      <i>Summary</i> 页（第 8 章）。<br>
+      可下载演示工程的测量文件进行测试：<a href="examplesForm/ZJU23105%20(63-100)%20(1-8)_dSAR_Fermi.binx" download>ZJU23105 (63-100)
+      (1-8)_dSAR_Fermi.binx</a>。</li>
+  <li><b>样品信息</b>：编号、坐标、高程、埋深、沉积物类型、矿物、粒度与
+      分离的蚀刻（第 4 章）。</li>
+  <li><b>剂量率输入</b>：U、Th、K（手填、由 <i>Auto fill elements</i> 读表，或由
+      <i>γ spectrometry</i> 换算）、含水量、氡逸失、a 值、容重，以及读取
+      宇宙射线剂量率所用的年龄估计（第 5 章）。</li>
+  <li><b>剂量率</b>：转换系数、三种衰减，必要时分层埋藏模型；页面即给出
+      剂量率与各分量（第 5 章）。</li>
+  <li><b>测量序列</b>：测量协议、辐照时间与各步骤；<i>Info Check</i> 可从测量文件旁的
+      <code>.SEQ</code> / <code>.sec</code> 文件自动填入（第 6 章）。</li>
+  <li><b>测片表</b>：看测片接受标准标记，逐片定 <i>Use</i>；若另有外部表（Analyst 汇总、
+      旧工作簿）可一并并入（第 7 章）。</li>
+  <li><b>等效剂量与年龄</b>：<i>De Calculation</i> 的分布与统计（第 11 章）、
+      旁边的剂量率与年龄（第 10 章）、勾选并运行的年龄模型（第 12 章）。</li>
+  <li><b>长石样品</b>：异常衰减测量的 <i>g</i> 值与 KF-D<sub>e</sub> 校正（第 13 章）；
+      fast ratio 与组分分解用来判断信号本身（第 14 章）。</li>
+  <li><b>出报告</b>：<i>Export Report</i> 出样品 PDF，<i>Export results</i> 出 Excel 表，
+      <i>Save</i> 存工程（第 15 章）。</li>
+</ol>
+
+<h3>快捷键</h3>
+<table>
+  <tr><th>按键</th><th>作用</th></tr>
+  <tr><td><span class="kbd">F5</span></td><td>运行分析</td></tr>
+  <tr><td><span class="kbd">Ctrl+S</span> / <span class="kbd">Ctrl+Shift+S</span></td><td>保存 / 另存为</td></tr>
+  <tr><td><span class="kbd">Ctrl+O</span> / <span class="kbd">Ctrl+N</span> / <span class="kbd">Ctrl+I</span></td><td>打开 / 新建 / 导入工作簿</td></tr>
+  <tr><td><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Shift+Z</span></td><td>撤销 / 重做</td></tr>
+  <tr><td><span class="kbd">F11</span> / <span class="kbd">Esc</span></td><td>全屏 / 退出全屏</td></tr>
+  <tr><td><span class="kbd">F1</span></td><td>打开本手册</td></tr>
+  <tr><td><span class="kbd">Ctrl+Shift+A</span></td><td>打开 AI 助手</td></tr>
+</table>
+
+<h3>文件与文件夹</h3>
+<table>
+  <tr><th>路径</th><th>内容</th></tr>
+  <tr><td><code>_internal/</code></td><td>程序本体与它读取的一切（macOS 版在 <code>LDAC.app</code> 内）</td></tr>
+  <tr><td><code>extras/</code></td><td>便携版的辅助文件：关联脚本、
+      <code>install menu entry.sh</code>、<code>Register with the Finder.command</code>、
+      <code>Smoke test.bat</code></td></tr>
+  <tr><td><code>_internal/examples/</code></td><td><code>Demodata_LDAC</code> 与
+      <code>Demodata_Fading</code></td></tr>
+  <tr><td><code>_internal/ldacpy/parameters/</code></td><td>十六张参数表
+      （转换系数、衰减系数……）与 <code>factory_settings.json</code></td></tr>
+  <tr><td><code>_internal/docs/</code></td><td>本手册的中英文两版</td></tr>
+  <tr><td><code>localconfig.json</code></td><td>本机设置，由对话框写入</td></tr>
+</table>
+
+<h3>常见提示</h3>
+<table>
+  <tr><th>提示</th><th>原因与处理</th></tr>
+  <tr><td>“No valid equivalent-dose data”</td><td>至少需要两个同时带 <i>D</i><sub>e</sub>
+      与误差的测片</td></tr>
+  <tr><td>“Log-Normal statistics cannot be used”</td><td>参与计算的剂量有零或负值，
+      提示会列出测片——改用 <b>Normal</b></td></tr>
+  <tr><td>“Illegal initial parameters”</td><td>γ 须介于最小与最大 <i>D</i><sub>e</sub> 之间，
+      σ 须为正</td></tr>
+  <tr><td>“An irradiation date is required”</td><td>所选读数仪需要标定日期，样品需要辐照日期</td></tr>
+  <tr><td>修改后按钮变灰</td><td>结果已过期，按 <span class="kbd">F5</span> 重算</td></tr>
+  <tr><td>剂量率为零</td><td>检查粒度、深度与元素含量</td></tr>
+  <tr><td>双击 <code>.binx</code> 未打开 LDAC</td><td>执行
+      <i>File &rarr; Associate .binx</i>，并在首次双击的“打开方式”里选定</td></tr>
+</table>
+
+<h3>主要参考文献</h3>
+<ul>
+  <li><b><span style="color:#c00000">Liang, P. &amp; Forman, S.L. (2019). LDAC: An Excel-based program for luminescence equivalent dose and burial age calculations. <i>Ancient TL</i> <b>37</b>(2), 21–40. doi:10.26034/la.atl.2019.536</span></b></li>
+  <li>Aitken, M.J. (1985). <i>Thermoluminescence Dating</i>. Academic Press, London.</li>
+  <li>Duller, G.A.T. (2007). Assessing the error on equivalent dose estimates derived from single aliquot regenerative dose measurements. <i>Ancient TL</i> <b>25</b>(1), 15–24.</li>
+  <li>Durcan, J.A., King, G.E. &amp; Duller, G.A.T. (2015). DRAC: Dose Rate and Age Calculator for trapped charge dating. <i>Quaternary Geochronology</i> <b>28</b>, 54–61.</li>
+  <li>Galbraith, R.F. &amp; Green, P.F. (1990). Estimating the component ages in a finite mixture. <i>Nuclear Tracks and Radiation Measurements</i> <b>17</b>(3), 197–206.</li>
+  <li>Galbraith, R.F. &amp; Roberts, R.G. (2012). Statistical aspects of equivalent dose and error calculation and display in OSL dating: An overview and some recommendations. <i>Quaternary Geochronology</i> <b>11</b>, 1–27.</li>
+  <li>Prescott, J.R. &amp; Hutton, J.T. (1994). Cosmic ray contributions to dose rates for luminescence and ESR dating: Large depths and long-term time variations. <i>Radiation Measurements</i> <b>23</b>(2–3), 497–500. doi:10.1016/1350-4487(94)90086-8</li>
+</ul>
+
+<h3 id="training-video">快速入门视频</h3>
+<p>下面这段 5 分钟的视频，用一个真实样品把年龄计算的整套流程走了一遍：从打开
+<code>.binx</code> 文件、读片与拟合、填写样品信息与剂量率参数，到等效剂量统计、
+年龄计算与导出 PDF 报告。配音为英文，画面带中英双语字幕。</p>
+<figure>
+  <video controls preload="metadata" playsinline poster="user_guide_images/training_video_poster.jpg"
+         style="width:100%;border:1px solid var(--line);border-radius:6px;background:#000">
+    <source src="user_guide_images/LDAC_Training%20video_EN.mp4" type="video/mp4">
+    您的浏览器不支持 HTML5 视频播放，请<a href="user_guide_images/LDAC_Training%20video_EN.mp4">下载视频观看</a>。
+  </video>
+  <figcaption>图 46 &nbsp;LDAC 2.0.1 快速入门视频（英文配音，中英双语字幕）</figcaption>
+</figure>
+
+<footer>LDAC (v2.0.1) — 释光测年等效剂量及埋藏年龄一体化计算平台。浙江大学释光测年实验室。
+<span id="visit-stats" hidden>&nbsp;&nbsp;·&nbsp;本页阅读量 <span id="busuanzi_page_pv">0</span> 次 · 本站总访问量 <span id="busuanzi_site_pv">0</span> 次</span></footer>
+
+<hr>
+<p style="color:#57606a;font-size:9pt">
+<b>文档生成说明：</b>本说明文档由开发者在自己的需求要求下，借助 <b>DeepSeek V4 Flash</b> 自动生成；
+生成内容已由开发者逐项核对与实测验证（界面截图均为软件实际运行结果），确认无误后定稿。部分措辞可能略显 AI 化，或用法不够准确，因不影响软件的使用与理解，未做详细优化。
+<b>作者对本说明文档的内容负责。</b>若发现文档与软件实际行为不一致之处，请以软件实际行为为准，并请联系作者更正。
+</p>
+
+<p style="color:#57606a;font-size:9pt">&copy; 2026 <a href="https://person.zju.edu.cn/pliang"
+target="_blank" rel="noopener">梁鹏</a>，浙江大学释光测年实验室（Luminescence Dating Laboratory,
+Zhejiang University）。版权所有。</p>
+
+</main>
+
+<script>
+/* Visit counter (busuanzi.cc).  The count is shown only when the service answers
+   with numbers: localhost, IP hosts and host names longer than 22 characters are
+   refused by the service, and a page opened from disk (file:) is not sent at all -
+   in those cases the strip simply stays hidden. */
+(function () {
+  var strip = document.getElementById("visit-stats");
+  if (!strip || !window.fetch || !/^https?:$/.test(location.protocol)) return;
+  var url = location.href.replace(/#.*$/, "");   // one count per page, not per anchor
+  fetch("https://cdn.busuanzi.cc/api.php", {
+    method: "POST",
+    body: JSON.stringify({ url: url, referrer: document.referrer })
+  }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var page = d && Number(d.busuanzi_page_pv);
+      var site = d && Number(d.busuanzi_site_pv);
+      if (!(page >= 0) || !(site >= 0)) return;
+      document.getElementById("busuanzi_page_pv").textContent = page;
+      document.getElementById("busuanzi_site_pv").textContent = site;
+      strip.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
+
+<!-- Umami Cloud analytics: page views and the promo film events below.
+     The tracker is only loaded on an http(s) site (never from a file: copy or
+     from localhost), and data-domains keeps every other host out of the
+     statistics.  Add any further public host name to the data-domains list if
+     the guide is served from another domain. -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (!/^https?:$/.test(location.protocol)) return;
+  if (h === "localhost" || h === "127.0.0.1" || h === "[::1]") return;
+  var s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://cloud.umami.is/script.js";
+  s.setAttribute("data-website-id", "8bdb0751-a04b-4954-808d-e6164e0a0de2");
+  s.setAttribute("data-domains", "osl-ldac.gicp.fun,osl-ldac.netlify.app");
+  document.head.appendChild(s);
+
+  /* promo_play: once per page view when the film starts;
+     promo_end : once per page view when the film is watched to the end. */
+  var v = document.querySelector("#promo video");
+  if (!v) return;
+  var started = false, ended = false;
+  function send(name) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") window.umami.track(name);
+    } catch (e) {}
+  }
+  v.addEventListener("play", function () {
+    if (started) return;
+    started = true;
+    send("promo_play");
+  });
+  v.addEventListener("ended", function () {
+    if (ended) return;
+    ended = true;
+    send("promo_end");
+  });
+})();
+</script>
+</body>
+</html>
