@@ -14,7 +14,7 @@
 
 * Download: [*[Full Text](http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_p21-40.pdf)*].     Citation: [*[BibTex](http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_citation.bib)*]   [*[RIS](https://github.com/Peng-Liang/LDAC/blob/master/ICON/Liang_AncientTL.RIS)*]
 
-<a href="http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_p21-40.pdf" target="_blank"><img src="https://github.com/Peng-Liang/LDAC/blob/master/ICON/Picture1.png" alt="LDAC_Ancient TL" width="800" /></a>
+* <a href="http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_p21-40.pdf" target="_blank"><img src="https://github.com/Peng-Liang/LDAC/blob/master/ICON/Picture1.png" alt="LDAC_Ancient TL" width="800" /></a>
 
 ## 3. LDAC requirements
 * *[LDAC v1.0-1.3](https://github.com/Peng-Liang/LDAC/releases/tag/v1.2.1)* requires *Microsoft Excel 2010* or higher version (e.g., 2013, 2016, 2019) for *Windows* computers. *[Microsoft Excel 2019](https://products.office.com/en-US/get-started-with-office-2019?&OCID=AID2000136_SEM_iNi8NhPm&MarinID=siNi8NhPm%7C340667806722%7Cmicrosoft%20office%202019%7Ce%7Cc%7C%7C54569958854%7Caud-473968998473:kwd-331146748204&lnkd=Google_O365SMB_NI&gclid=Cj0KCQjwvdXpBRCoARIsAMJSKqLLubP-daYYm88zMR_H2RSsXydSHLheCSbXj7UGBKynT_lqAtzqqlQaAuJ-EALw_wcB)* is highly recommended.
@@ -53,7 +53,7 @@ WARNING Some active content has been disabled. Click for more details*.” This 
 
 * A [training video](https://osl-ldac.netlify.app/) can be viewed on here.
 
-<a href="https://osl-ldac.netlify.app/" target="_blank"><img src="https://github.com/Peng-Liang/LDAC/blob/LDAC-v2.0/docs/user_guide_images/training_video_poster.jpg" alt="LDACTrain" width="800" height="524" border="30" /></a>
+* <a href="https://osl-ldac.netlify.app/" target="_blank"><img src="https://github.com/Peng-Liang/LDAC/blob/LDAC-v2.0/docs/user_guide_images/training_video_poster.jpg" alt="LDACTrain" width="800" height="524" border="30" /></a>
 
 ## 6. Feedback
 * Although we have tried this program in lots of computers with different language version of *Windows* and *Microsoft Excels*, we believe that users may still encounter some unknown errors and bugs. 
@@ -80,5 +80,7 @@ WARNING Some active content has been disabled. Click for more details*.” This 
 * Davis, L.G., Madsen, D.B., Sisson, D.A., Valdivia-Becerra, L., Higham, T., Stueber, D., Bean, D.W., Nyers, A.J., Carroll, A., Ryder, C., 2022. Dating of a large tool assemblage at the Cooper’s Ferry site (Idaho, USA) to~ 15,785 cal yr BP extends the age of stemmed points in the Americas. Science Advances, 8, eade1248.
 * Mahan, S.A., Rittenour, T.M., Nelson, M.S., Ataee, N., Brown, N., DeWitt, R., Durcan, J., Evans, M., Feathers, J., Frouin, M., Guérin, G., Heydari, M., Huot, S., Jain, M., Keen-Zebert, A., Li, B., López, G.I., Neudorf, C., Porat, N., Rodrigues, K., Sawakuchi, A.O., Spencer, J.Q.G., Thomsen, K., 2022. Guide for interpreting and reporting luminescence dating results. GSA Bulletin.
 * Mescolotti, P.C., Giannini, P.C.F., Pupim, F.d.N., Sawakuchi, A.O., Ladeira, F.S.B., Assine, M.L., 2023. The largest Quaternary inland eolian system in Brazil: Eolian landforms and activation/stabilization phases of the Xique-Xique dune field. Geomorphology, 420, 108516.
+* Mandel, R.D., Layzell, A.L., Hanson, P.R., 2026. Late Quaternary landscape evolution in river valleys of the Nebraska sand Hills, USA. Quaternary Science Reviews, 388, 110058. 
+* Hanson, P.R., Bruihler, J.C., Joeckel, R.M., Nouth-Chea, N.S., Westrop, J.P., 2026. Aggradation of Nebraska’s central Platte River Valley indicated by stratigraphy and OSL dating. Quaternary Research, 1–12. 10.1017/qua.2026.10142.
 
-*(updated 3/28/2023 by P.L.)*
+*(updated 12/28/2026 by P.L.)*
