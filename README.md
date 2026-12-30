@@ -1,7 +1,7 @@
 # Luminescence Dose and Age Calculator (LDAC v2.0) <img width=80px src="https://github.com/Peng-Liang/LDAC/blob/master/ICON/ldac_mark_256.png" align="right" />
-[![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](https://github.com/Peng-Liang/LDAC/blob/master/LICENSE) ![Star](https://img.shields.io/github/stars/Peng-Liang/LDAC.svg) ![commit](https://img.shields.io/github/commits-since/Peng-Liang/LDAC/v1.0.svg) [![downloads](https://img.shields.io/github/downloads/Peng-Liang/LDAC/total?color=light&label=Downloads)](https://github.com/Peng-Liang/LDAC/releases) ![language](https://img.shields.io/badge/Language-Python/VBA-blue.svg) ![build](https://img.shields.io/badge/build-passing-brightgreen.svg) [![version](https://img.shields.io/badge/version-2.0.1-blue)](https://github.com/Peng-Liang/LDAC/releases)
+[![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](https://github.com/Peng-Liang/LDAC/blob/master/LICENSE) ![commit](https://img.shields.io/github/commits-since/Peng-Liang/LDAC/v1.0.svg) [![downloads](https://img.shields.io/github/downloads/Peng-Liang/LDAC/total?color=light&label=Downloads)](https://github.com/Peng-Liang/LDAC/releases) ![language](https://img.shields.io/badge/Language-Python/VBA-blue.svg) ![build](https://img.shields.io/badge/build-passing-brightgreen.svg) [![version](https://img.shields.io/badge/version-2.0.1-blue)](https://github.com/Peng-Liang/LDAC/releases) ![Star](https://img.shields.io/github/stars/Peng-Liang/LDAC.svg)
 ## 1. Introduction
-* [**Luminescence Dose and Age Calculator (LDAC v2.0.1)**](https://osl-ldac.netlify.app) is a comprehensive software package for luminescence equivalent dose (*D*<sub>e</sub>) and burial age calculations, developed as a complete rebuild of the original Excel/VBA-based LDAC v1.3 (Liang & Forman, 2019). It addresses the key statistical considerations involved in determining equivalent doses, dose rates, burial ages and their associated uncertainties, providing an efficient, accurate and reliable solution for the entire luminescence dating workflow.The software integrates raw measurement data analysis, growth-curve fitting, equivalent-dose determination, statistical assessment, equivalent-dose calculation under different age models, environmental dose-rate correction, burial-age estimation and uncertainty propagation into a single platform.
+* [**Luminescence Dose and Age Calculator (LDAC v2.0.1)**](https://osl-ldac.netlify.app) is a comprehensive software package for luminescence equivalent dose (*D*<sub>e</sub>) and burial age calculations, developed as a complete rebuild of the original Excel/VBA-based LDAC v1.3 ([Liang & Forman, 2019](https://doi.org/10.26034/la.atl.2019.536)). It addresses the key statistical considerations involved in determining equivalent doses, dose rates, burial ages and their associated uncertainties, providing an efficient, accurate and reliable solution for the entire luminescence dating workflow.The software integrates raw measurement data analysis, growth-curve fitting, equivalent-dose determination, statistical assessment, equivalent-dose calculation under different age models, environmental dose-rate correction, burial-age estimation and uncertainty propagation into a single platform.
 
 * Building on the strengths of LDAC v1.0–v1.3, LDAC v2.0.1 works not only as a calculation tool but also as a comprehensive data-management system: users can enter, maintain, store, update and retrieve all primary data of a dating project, which keeps the analytical results traceable and reproducible years later. Because data are entered only once and used throughout the workflow, the risk of transcription errors between platforms is minimised. Laboratory measurement reports can also be generated directly from the data and the results, so the reported values match the analysis.
 
@@ -10,7 +10,7 @@
 * The most RECENT version (**LDAC v2.0.1**) has been released on *Dec 28, 2026*. 
 
 ## 2. Citation
-* Liang, P., Forman, S.L., 2019. [LDAC: An Excel-based program for luminescence equivalent dose and burial age calculations](http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_p21-40.pdf). *Ancient TL* 37 (2), 21-40. 
+* Liang, P., Forman, S.L., 2019. [LDAC: An Excel-based program for luminescence equivalent dose and burial age calculations](https://doi.org/10.26034/la.atl.2019.536). *Ancient TL* 37 (2), 21-40. 
 
 * Download: [*[Full Text](http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_p21-40.pdf)*].     Citation: [*[BibTex](http://ancienttl.org/ATL_37-2_2019/ATL_37-2_Liang_citation.bib)*]   [*[RIS](https://github.com/Peng-Liang/LDAC/blob/master/ICON/Liang_AncientTL.RIS)*]
 
@@ -22,7 +22,7 @@
 * *Macintosh Excel* can be used to preview the data, but the *Macros* cannot be run. A Windows-enabling program (e.g., *Fusion, Parallels*) is to run **LDAC**.
 * *[LDAC v2.0.1](https://osl-ldac.netlify.app/)* is designed to run natively on Windows, macOS, and Linux, providing improved cross-platform compatibility and greater flexibility for users.
 
-## 4. Download the LDAC ![size](https://img.shields.io/badge/Software%20size-294M-blue.svg)
+## 4. Download the LDAC [![size](https://img.shields.io/badge/Software%20size-294M-blue.svg)](https://github.com/Peng-Liang/LDAC/releases)
 * The **LDAC** is continuously being developed and improved. An up-to-date version, LDAC v2.0.1, will be released soon. To inquire about the beta version, please contact pliang@zju.edu.cn. 
 
 
